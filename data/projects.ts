@@ -208,6 +208,116 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "skybridge",
+    category: "websites",
+    title: "Skybridge Villa and Suites",
+    year: "2026",
+    summary: "A hotel website that writes your WhatsApp booking for you.",
+    tools: ["HTML", "CSS", "JavaScript"],
+    liveUrl: "https://skybridge-sable.vercel.app",
+    cardImage: "/screens/skybridge/home.webp",
+    headline: "A hotel website that writes your WhatsApp booking",
+    intro:
+      "Skybridge is a hotel in Ado-Ekiti, Nigeria. Guests choose their dates on the site, and it turns them into a reservation message that's ready to send.",
+    hero: image(
+      "/screens/skybridge/home.webp",
+      "Skybridge home page: an aerial view of the hotel behind the headline Luxury That Feels Like Home, with a booking bar for dates and guests.",
+      2160,
+      1350
+    ),
+    sections: [
+      {
+        heading: "The front desk is on WhatsApp",
+        body: [
+          "Skybridge confirms rates and availability over WhatsApp. A plain link to the chat would leave guests to work out what to say, and the hotel to ask for whatever they left out.",
+          "So the site does that part. It asks for the room, the dates, the number of guests and a name, then opens WhatsApp with the whole request written out. The guest reads it over and presses send.",
+        ],
+        media: {
+          type: "video",
+          src: "/screens/skybridge/booking.mp4",
+          poster: "/screens/skybridge/rooms.webp",
+          alt: "Dates are chosen on the Skybridge home page, the rooms page opens with those dates, and the reservation form opens already filled in.",
+          width: 1440,
+          height: 900,
+        },
+        caption: "From the home page to a filled-in request.",
+      },
+      {
+        heading: "Ask once, then remember",
+        body: [
+          "Dates and guests travel with you. Pick them on the home page and they're still there on the rooms page, and again when the form opens. The room is filled in too, because you already pressed its button.",
+          "By then there's one thing left to type: your name.",
+        ],
+        media: image(
+          "/screens/skybridge/reserve.webp",
+          "The Reserve Your Stay form with the room, dates, rooms and guests already filled in and an empty field for the guest's name.",
+          2160,
+          1350
+        ),
+        caption: "The form as it opens. Only the name is missing.",
+      },
+      {
+        heading: "A calendar that tells you what's next",
+        body: [
+          "Choosing two dates in one calendar can be confusing, so a line at the bottom says what to do next: pick your check-in date, now pick your check-out date. The finished message counts the nights too.",
+          "Days that have passed can't be picked. If you choose a check-out that comes before your check-in, the calendar simply starts again from that day.",
+        ],
+        media: image(
+          "/screens/skybridge/cal.webp",
+          "The booking calendar showing two months, with 11 January selected and the prompt Now pick your check-out date.",
+          2160,
+          1350
+        ),
+      },
+      {
+        heading: "One question on a phone",
+        body: [
+          "On a small screen the booking bar shrinks to a single line: “When are you coming?” Tap it and the dates, guests and calendar open underneath, one month at a time.",
+          "The first screen stays about the hotel, and booking is still one tap away.",
+        ],
+        media: {
+          type: "row",
+          shape: "phone",
+          items: [
+            image(
+              "/screens/skybridge/m-home.webp",
+              "Skybridge home page on a phone with a single bar that reads When are you coming?",
+              780,
+              1688
+            ),
+            image(
+              "/screens/skybridge/m-cal.webp",
+              "The booking bar open on a phone, showing check-in, check-out and a one-month calendar.",
+              780,
+              1688
+            ),
+            image(
+              "/screens/skybridge/m-reserve.webp",
+              "The Reserve Your Stay form filling a phone screen.",
+              780,
+              1688
+            ),
+          ],
+        },
+        caption: "The bar closed, the bar open, and the request form.",
+      },
+      {
+        heading: "Rooms that are easy to compare",
+        body: [
+          "Skybridge has rooms in Ado-Ekiti and a suite in Osogbo, so the first choice on the rooms page is the city. Every room then follows the same order: photos, what's inside and one button to reserve.",
+          "Deep navy and gold carry the hotel's name from page to page, with a classic serif for headings and plain type for the details.",
+        ],
+        media: image(
+          "/screens/skybridge/rooms.webp",
+          "The Skybridge rooms page with the chosen dates in the booking bar, city filters and the Classic Room.",
+          2160,
+          1350
+        ),
+        caption: "The rooms page, with the dates carried over.",
+      },
+    ],
+  },
+  {
     slug: "codey",
     category: "products",
     title: "Codey",
