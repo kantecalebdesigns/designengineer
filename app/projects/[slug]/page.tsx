@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: PageProps) {
   );
 
   const facts = [
-    { label: "Role", value: project.role },
+    ...(project.role ? [{ label: "Role", value: project.role }] : []),
     { label: "Year", value: project.year },
     { label: "Made with", value: project.tools.join(", ") },
     ...(project.status ? [{ label: "Status", value: project.status }] : []),

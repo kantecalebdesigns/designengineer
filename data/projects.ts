@@ -51,7 +51,8 @@ export interface Project {
   year: string;
   /** Homepage card copy */
   summary: string;
-  role: string;
+  /** Hidden when not set */
+  role?: string;
   /** e.g. "Live", "In development", "Concept". Hidden when not set. */
   status?: string;
   tools: string[];
@@ -82,15 +83,13 @@ export const projects: Project[] = [
     title: "Moth",
     year: "2026",
     summary: "A lamp shop with one light switch. Turn it off and every lamp comes on.",
-    role: "Design and front end, online shop",
-    status: "Concept",
     tools: ["Next.js", "React", "Plain CSS"],
     liveUrl: "https://moth-lamps.vercel.app",
     cardImage: "/screens/moth/home-on.webp",
     cardHoverImage: "/screens/moth/home-off.webp",
     headline: "A lamp shop with one light switch",
     intro:
-      "Moth is a concept shop for people who hate the big light. Flip the switch in the header and the whole shop goes dark, then every lamp in it comes on.",
+      "Moth is a lamp shop for people who hate the big light. Flip the switch in the header and the whole shop goes dark, then every lamp in it comes on.",
     hero: {
       type: "switch",
       on: image(
@@ -122,7 +121,7 @@ export const projects: Project[] = [
         heading: "Two states, one layout",
         body: [
           "When the light goes off, only the colour and the photograph change. Nothing moves. The lamp stays exactly where it was, so the only thing you notice is the light.",
-          "That puts the weight on the photography. Every finish needs two shots from the same camera position, one off and one lit. If they don't line up, the lamp jumps when the page fades between them.",
+          "That puts the weight on the pictures. Every finish needs two, from exactly the same angle, one off and one lit. If they don't line up, the lamp jumps when the page fades between them.",
           "Lamps warm up in 620 milliseconds and go out in 260.",
         ],
         media: {
@@ -205,12 +204,6 @@ export const projects: Project[] = [
           ],
         },
         caption: "Home, shop and product pages on a phone.",
-      },
-      {
-        heading: "What's real and what isn't",
-        body: [
-          "The site is live and you can use it, but nothing is for sale. The brand is fictional, the product photos are AI-generated, and there's no backend or payment. Checkout says so too. That also means there are no sales or user numbers to show.",
-        ],
       },
     ],
   },

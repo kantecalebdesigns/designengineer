@@ -121,7 +121,7 @@ export function ProjectCard({
             </p>
           </div>
           <div className="text-sm leading-relaxed text-[#8a8a8a] md:mt-1 md:max-w-[220px] md:text-right">
-            <p>{project.role}</p>
+            {project.role && <p>{project.role}</p>}
             <p>
               {project.status ? `${project.status}, ` : ""}
               {project.year}
