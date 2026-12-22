@@ -1,170 +1,198 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
+import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { ProjectCard } from "@/components/project-card";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { Footer } from "@/components/footer";
 import { Marquee } from "@/components/marquee";
 import { NowPlaying } from "@/components/now-playing";
-import TextType from "@/components/TextType";
-import { projects } from "@/data/projects";
+import { categories } from "@/data/projects";
+import { site } from "@/data/site";
+
+/** Projects shown per category on the homepage. The rest are on its own page. */
+const PREVIEW = 2;
+
+const skills = [
+  {
+    label: "Design",
+    items: "Interface and interaction design, design systems, prototyping, Figma",
+  },
+  {
+    label: "Code",
+    items: "React, Next.js, TypeScript, Tailwind CSS, Framer Motion",
+  },
+];
 
 export default function Home() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar />
 
-      {/* Hero */}
-      <section className="flex min-h-[75vh] flex-col items-center justify-center px-6 pt-32 md:px-12 md:pt-36">
-        <div className="mx-auto w-full max-w-xl lg:max-w-2xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="font-[family-name:var(--font-serif)] text-3xl font-bold tracking-tight text-[#f5f5f5] md:text-4xl lg:text-5xl"
-          >
-            <span className="mb-6 block h-12 w-12 rounded-full bg-[#161616] md:h-14 md:w-14" />
-            Design Engineer<span className="text-[#6aafff]">.</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1,
-              delay: 0.15,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="mt-6 max-w-lg text-base leading-relaxed text-[#888] md:text-lg"
-          >
-            I am a product designer who enjoys not only designing but
-            bringing those designs to life.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1,
-              delay: 0.3,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="mt-8 flex items-center gap-3"
-          >
-            <a
-              href="mailto:hello@example.com"
-              className="rounded-lg bg-[#6aafff] px-6 py-2.5 text-sm font-medium text-[#0a0a0a] transition-opacity duration-200 hover:opacity-85"
+      <main id="top">
+        {/* Hero */}
+        <section className="px-6 pt-32 pb-16 md:px-12 md:pt-40">
+          <div className="mx-auto w-full max-w-3xl">
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              className="font-[family-name:var(--font-serif)] text-3xl font-bold leading-tight tracking-tight text-[#f5f5f5] md:text-4xl lg:text-5xl"
             >
-              Let&apos;s Chat
-            </a>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-[#222] px-6 py-2.5 text-sm font-medium text-[#ccc] transition-colors duration-200 hover:border-[#6aafff40] hover:text-[#6aafff]"
+              I&apos;m {site.name}, a design engineer
+              <span className="text-[#6aafff]">.</span>
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 1,
+                delay: 0.15,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-[#a3a3a3] md:text-lg"
             >
-              Download Resume
-            </a>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1,
-              delay: 0.45,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="mt-6"
-          >
-            <NowPlaying />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Marquee */}
-      <Marquee />
-
-      {/* Projects */}
-      <SectionWrapper id="projects" className="py-24">
-        <div className="mx-auto w-full max-w-3xl">
-          <h2 className="mb-16 text-base font-semibold uppercase tracking-widest text-[#ccc]">
-            <TextType
-              texts={["Selected Work", "Featured Projects", "Case Studies"]}
-              typingSpeed={75}
-              deletingSpeed={50}
-              pauseDuration={1500}
-              showCursor
-              cursorCharacter="_"
-              cursorBlinkDuration={0.5}
-            />
-          </h2>
-          <div className="flex flex-col gap-20">
-            {projects.map((project, i) => (
-              <ProjectCard key={project.slug} project={project} index={i} />
-            ))}
+              I design products and online stores, and bring them to life in
+              code. Recent work includes a lamp shop with one light switch and a
+              coding app for kids aged 3 to 6.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 1,
+                delay: 0.3,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-8 flex items-center gap-3"
+            >
+              <a
+                href="#projects"
+                className="rounded-lg bg-[#6aafff] px-6 py-3 text-sm font-medium text-[#0a0a0a] transition-opacity duration-200 hover:opacity-85"
+              >
+                See my work
+              </a>
+              <a
+                href="#contact"
+                className="rounded-lg border border-[#2a2a2a] px-6 py-3 text-sm font-medium text-[#ccc] transition-colors duration-200 hover:border-[#6aafff40] hover:text-[#6aafff]"
+              >
+                Get in touch
+              </a>
+            </motion.div>
           </div>
-        </div>
-      </SectionWrapper>
+        </section>
 
-      {/* About */}
-      <SectionWrapper id="about" className="py-32">
-        <div className="mx-auto w-full max-w-3xl">
-          <h2 className="mb-16 text-base font-semibold uppercase tracking-widest text-[#ccc]">
-            <TextType
-              texts={["About Me", "Who I Am", "My Story"]}
-              typingSpeed={75}
-              deletingSpeed={50}
-              pauseDuration={1500}
-              showCursor
-              cursorCharacter="_"
-              cursorBlinkDuration={0.5}
-            />
-          </h2>
-          <div className="mb-20 flex flex-col gap-10 md:flex-row md:items-stretch md:gap-12">
-            <h3 className="flex-1 font-[family-name:var(--font-serif)] text-2xl font-bold leading-snug text-[#f5f5f5] md:text-3xl lg:text-4xl">
-              I am a product designer who enjoys not only designing but
-              bringing those designs to <span className="italic text-[#6aafff]">life</span>.
-            </h3>
-            <div className="w-full md:w-1/2">
-              <div className="relative h-full min-h-[240px] overflow-hidden rounded-2xl bg-[#111]">
-                {/* Replace src with your photo */}
-                <img
-                  src="/projects/profile.jpg"
-                  alt="Portrait"
-                  className="h-full w-full object-cover"
-                />
+        {/* Projects */}
+        <SectionWrapper id="projects" className="scroll-mt-20 pb-16">
+          <div className="mx-auto w-full max-w-3xl">
+            <nav aria-label="Work by category">
+              <ul className="border-t border-[#1a1a1a]">
+                {categories.map((category) => (
+                  <li key={category.slug} className="border-b border-[#1a1a1a]">
+                    <Link
+                      href={`/work/${category.slug}`}
+                      className="group flex items-baseline justify-between py-5"
+                    >
+                      <span className="text-xl font-semibold tracking-tight text-[#f5f5f5] transition-colors group-hover:text-[#6aafff]">
+                        {category.title}
+                      </span>
+                      <span className="text-sm text-[#8a8a8a]">
+                        {category.projects.length}{" "}
+                        {category.projects.length === 1 ? "project" : "projects"}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </SectionWrapper>
+
+        {categories.map((category) => (
+          <section
+            key={category.slug}
+            id={category.slug}
+            aria-labelledby={`${category.slug}-title`}
+            className="px-6 pb-24 md:px-12"
+          >
+            <div className="mx-auto w-full max-w-3xl">
+              <h2
+                id={`${category.slug}-title`}
+                className="mb-8 text-xl font-semibold tracking-tight text-[#f5f5f5]"
+              >
+                {category.title}
+              </h2>
+              <div className="flex flex-col gap-20">
+                {category.projects.slice(0, PREVIEW).map((project, i) => (
+                  <ProjectCard key={project.slug} project={project} index={i} />
+                ))}
               </div>
-            </div>
-          </div>
-          <div className="mt-16">
-            <h4 className="mb-4 text-sm font-medium uppercase tracking-widest text-[#555]">
-              Technologies
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {[
-                "UI Design",
-                "Interaction Design",
-                "Design Systems",
-                "React",
-                "Next.js",
-                "TypeScript",
-                "Tailwind CSS",
-                "Framer Motion",
-                "Figma",
-                "Prototyping",
-              ].map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full border border-[#222] px-3 py-1.5 text-sm text-[#888] transition-colors duration-300 hover:border-[#6aafff30] hover:text-[#6aafff]"
+              {category.projects.length > PREVIEW && (
+                <Link
+                  href={`/work/${category.slug}`}
+                  className="mt-12 inline-block rounded-lg border border-[#2a2a2a] px-6 py-3 text-sm font-medium text-[#ccc] transition-colors duration-200 hover:border-[#6aafff40] hover:text-[#6aafff]"
                 >
-                  {skill}
-                </span>
-              ))}
+                  See all {category.projects.length} {category.title.toLowerCase()}
+                </Link>
+              )}
             </div>
+          </section>
+        ))}
+
+        {/* More interface work */}
+        <Marquee />
+
+        {/* About */}
+        <SectionWrapper id="about" className="scroll-mt-8 pt-16 pb-28">
+          <div className="mx-auto w-full max-w-3xl">
+            <h2 className="mb-8 text-xl font-semibold tracking-tight text-[#f5f5f5]">
+              About
+            </h2>
+            <div className="flex flex-col gap-10 md:flex-row md:gap-12">
+              <div className="flex-1">
+                <p className="max-w-xl text-balance font-[family-name:var(--font-serif)] text-2xl font-bold leading-snug tracking-tight text-[#f5f5f5] md:text-3xl">
+                  Designing it is half the fun. Bringing it to{" "}
+                  <span className="italic text-[#6aafff]">life</span> is the
+                  other half.
+                </p>
+                <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-[#a3a3a3]">
+                  I start with how people already get something done, then cut
+                  the steps until it feels obvious. I also designed and built
+                  this site, using Next.js, TypeScript and Framer Motion.
+                </p>
+                <div className="mt-6">
+                  <NowPlaying />
+                </div>
+              </div>
+              {site.portrait && (
+                <div className="w-full overflow-hidden rounded-2xl bg-[#111] md:w-2/5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={site.portrait}
+                    alt={`Portrait of ${site.name}`}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              )}
+            </div>
+            <dl className="mt-12 grid gap-8 border-t border-[#1a1a1a] pt-8 md:grid-cols-2 md:gap-12">
+              {skills.map((group) => (
+                <div key={group.label}>
+                  <dt className="text-sm font-semibold text-[#f5f5f5]">
+                    {group.label}
+                  </dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-[#a3a3a3]">
+                    {group.items}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </div>
-      </SectionWrapper>
+        </SectionWrapper>
+      </main>
 
       <Footer />
-    </>
+    </MotionConfig>
   );
 }

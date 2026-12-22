@@ -20,8 +20,8 @@ const libreCaslon = Libre_Caslon_Text({
 });
 
 export const metadata: Metadata = {
-  title: "Design Engineer",
-  description: "I design and build digital products using code.",
+  title: "Kante, Design Engineer",
+  description: "Kante is a design engineer who designs apps and brings them to life in code.",
 };
 
 export default function RootLayout({

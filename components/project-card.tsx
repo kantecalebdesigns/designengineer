@@ -8,6 +8,8 @@ import type { Project } from "@/data/projects";
 interface ProjectCardProps {
   project: Project;
   index: number;
+  /** h2 when the card sits directly under the page title */
+  heading?: "h2" | "h3";
 }
 
 const maskShapes = [
@@ -17,7 +19,11 @@ const maskShapes = [
   "polygon(0 0, 100% 0, 100% 100%, 8% 100%, 0 85%)",
 ];
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  index,
+  heading: Heading = "h3",
+}: ProjectCardProps) {
   const mask = maskShapes[index % maskShapes.length];
   const cardRef = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState("");
@@ -89,34 +95,37 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               <div
                 className="absolute inset-0 bg-[#161616] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 style={{
-                  backgroundImage: `url(${project.cardImage ?? project.hero})`,
+                  backgroundImage: `url(${project.cardImage})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                 }}
+              />
+            )}
+            {project.cardHoverImage && (
+              <div
+                className="absolute inset-0 bg-cover bg-center opacity-0 transition-[opacity,scale] duration-700 ease-out group-hover:scale-[1.05] group-hover:opacity-100 group-focus-visible:opacity-100"
+                style={{ backgroundImage: `url(${project.cardHoverImage})` }}
               />
             )}
             {/* Blue accent line on hover */}
             <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#6aafff] transition-all duration-500 group-hover:w-full" />
           </div>
         </div>
-        <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+        <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-10">
           <div>
-            <h3 className="text-xl font-semibold text-[#f5f5f5] transition-colors duration-300 group-hover:text-[#6aafff]">
+            <Heading className="text-xl font-semibold tracking-tight text-[#f5f5f5] transition-colors duration-300 group-hover:text-[#6aafff]">
               {project.title}
-            </h3>
-            <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#888]">
-              {project.description}
+            </Heading>
+            <p className="mt-1.5 max-w-md text-balance text-base leading-relaxed text-[#a3a3a3]">
+              {project.summary}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 md:mt-1">
-            {project.tech.slice(0, 3).map((t) => (
-              <span
-                key={t}
-                className="rounded-full border border-[#222] px-3 py-1 text-xs text-[#666] transition-colors duration-300 group-hover:border-[#6aafff20] group-hover:text-[#6aafff80]"
-              >
-                {t}
-              </span>
-            ))}
+          <div className="text-sm leading-relaxed text-[#8a8a8a] md:mt-1 md:max-w-[220px] md:text-right">
+            <p>{project.role}</p>
+            <p>
+              {project.status ? `${project.status}, ` : ""}
+              {project.year}
+            </p>
           </div>
         </div>
       </Link>

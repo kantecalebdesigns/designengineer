@@ -50,11 +50,11 @@ export function NowPlaying() {
           className={`relative inline-flex h-1.5 w-1.5 rounded-full ${dotClass}`}
         />
       </span>
-      <span className="font-medium uppercase tracking-widest text-[#555]">
+      <span className="font-medium uppercase tracking-widest text-[#8a8a8a]">
         {label}
       </span>
       <span className="text-[#ccc]">{data.title}</span>
-      <span className="text-[#666]">by {data.artist}</span>
+      <span className="text-[#8a8a8a]">by {data.artist}</span>
     </span>
   );
 

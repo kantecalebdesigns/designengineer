@@ -52,8 +52,8 @@ export function Preloader() {
               <div className="absolute inset-0 rounded-full border border-[#1a1a1a]" />
               <div className="absolute inset-0 animate-spin rounded-full border border-transparent border-t-[#6aafff]" />
             </div>
-            <p className="text-[10px] uppercase tracking-[0.25em] text-[#444]">
-              kante.design
+            <p className="text-[10px] uppercase tracking-[0.25em] text-[#8a8a8a]">
+              kante.world
             </p>
           </div>
         </motion.div>

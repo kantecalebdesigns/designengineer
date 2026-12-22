@@ -19,8 +19,8 @@ Personal portfolio website for a **Design Engineer**. The site should feel like 
 ### Colors
 - Background: `#0a0a0a`
 - Primary text: `#f5f5f5`
-- Secondary text: `#888888`
-- Muted/labels: `#555555`
+- Secondary text: `#a3a3a3`
+- Quiet text and labels: `#8a8a8a` (darker greys fail contrast)
 - Borders/strokes: `#1a1a1a` – `#222222`
 - Accent: `#6aafff` (blue) — used sparingly for hover states, headings, dots, and interactive highlights
 - Selection: `#6aafff30` background
@@ -49,18 +49,22 @@ Personal portfolio website for a **Design Engineer**. The site should feel like 
 /app
   layout.tsx          — Root layout, fonts (Instrument Sans, Libre Caslon, Geist), metadata
   globals.css         — Tailwind v4 imports, CSS variables (--accent), selection styles
-  page.tsx            — Home: Hero → Marquee → Projects → About → Footer
+  page.tsx            — Home: Hero → Projects → More interface work → About → Contact
   /projects/[slug]
     page.tsx          — Dynamic project detail pages (serif headings, blue accents)
+  /work/[category]
+    page.tsx          — Every project in one category
 /components
   navbar.tsx          — Fixed nav, "kante.design" logo, smooth scroll, bottom border stroke
   hero-carousel.tsx   — Swipeable auto-advancing media carousel with blue active dot
   project-card.tsx    — SVG-masked visual card with hover zoom + blue accent line
   section-wrapper.tsx — Reusable fade-in-on-scroll wrapper
   marquee.tsx         — Infinite horizontal conveyor belt of design screen placeholders
+  /case-study         — figure, zoom-image, clip, light-switch (project page media)
   footer.tsx          — Minimal footer with social links, blue hover accents
 /data
   projects.ts         — Project data array + TypeScript interface
+  site.ts             — Name, email, resume, portrait, social links (empty values are hidden)
 /public
   /projects           — Project images (add here)
 ```
@@ -70,19 +74,21 @@ Personal portfolio website for a **Design Engineer**. The site should feel like 
 Single page with dynamic project pages.
 
 ### Sections (home)
-1. **Hero** — two-column (2fr/3fr): serif title with blue dot + subtitle (left), swipeable carousel (right). ~80vh.
-2. **Marquee** — infinite horizontal scroll of design screen placeholders.
-3. **Projects** — vertical list of SVG-masked 16:10 visual blocks with blue hover accents. Most important section.
-4. **About** — large serif statement, three-column narrative (Design/Engineering/Product), tech pills with blue hover.
-5. **Footer** — border-top stroke, copyright, social links with blue hover.
+1. **Hero** — name and role (serif), one supporting line, "See my work" and "Get in touch". Short enough that the first project shows on load.
+2. **Work** — list of categories (e-commerce stores, products, websites) linking to `/work/[category]`, then up to two 16:10 cards from each. Set `category` on each project; a category stays hidden until it has one. Each has a summary, role, year and optional status.
+3. **More interface work** — scrolling strip. Pauses on hover and focus, still with reduced motion.
+4. **About** — serif statement, short paragraph, optional portrait, Design and Code skills.
+5. **Contact** — footer with email, profile links and resume from `data/site.ts`.
 
-### Project pages
-- Back nav (fixed, blurred, border-b stroke)
-- Hero: serif title, description, tech pills
-- Large hero image/video
-- Content: Overview → Problem → Solution
-- Optional image gallery (2-col grid)
-- Footer link back to all projects
+### Project pages (case studies)
+- Server component. All content comes from `data/projects.ts`
+- Nav with "kante.world" and a link back to the project's category
+- Project name, story-led serif headline, short intro, then the hero
+- Facts row: role, year, made with, status
+- Sections: a heading that makes a point on the left, plain text on the right, full-width media below with a caption
+- Media types: `image` (opens full screen), `video` (play and pause, waits under reduced motion), `row`, `switch` (fades between two aligned screenshots, used by Moth)
+- Footer links to the next project
+- Only publish facts that can be backed up. Open questions live in `../case-study-review/`, never on the site
 
 ## Code Standards
 
@@ -95,15 +101,15 @@ Single page with dynamic project pages.
 
 ## Key Conventions
 
-- Section headings: `text-sm font-medium uppercase tracking-widest text-[#555]`
+- Section headings (home): `text-xl font-semibold tracking-tight text-[#f5f5f5]`, sentence case
 - Category headings (about): `text-sm font-semibold uppercase tracking-widest text-[#6aafff]`
 - Tech/skill pills: `rounded-full border border-[#222] px-3 py-1 text-xs text-[#666]` with blue hover
 - Nav has `border-b border-[#1a1a1a]` bottom stroke with `bg-[#0a0a0a]/80 backdrop-blur-md`
 - Hover accent color: `text-[#6aafff]` or `border-[#6aafff30]`
 - Project cards use CSS `clipPath` polygon masks for non-rectangular shapes
 - Project data lives in `/data/projects.ts` — edit there to add/remove projects
-- Social links in `/components/footer.tsx`
-- Nav logo "kante.design" in Instrument Sans
+- Contact details and social links in `/data/site.ts`
+- Nav logo "kante.world" in Instrument Sans
 
 ## Design Inspiration
 

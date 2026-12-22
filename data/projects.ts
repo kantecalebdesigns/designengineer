@@ -1,111 +1,536 @@
+export interface ImageMedia {
+  type: "image";
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export type Media =
+  | ImageMedia
+  | {
+      type: "video";
+      src: string;
+      poster?: string;
+      alt: string;
+      width: number;
+      height: number;
+    }
+  /** Images side by side. "phone" rounds the corners and caps the width. */
+  | { type: "row"; items: ImageMedia[]; shape?: "phone" }
+  /** Two aligned shots of the same screen that fade into each other. */
+  | {
+      type: "switch";
+      on: ImageMedia;
+      off: ImageMedia;
+      onSmall: ImageMedia;
+      offSmall: ImageMedia;
+      turnOff: string;
+      turnOn: string;
+    };
+
+export interface Section {
+  heading: string;
+  body: string[];
+  media?: Media;
+  caption?: string;
+}
+
+export type CategorySlug = "stores" | "products" | "websites";
+
+export interface Category {
+  slug: CategorySlug;
+  title: string;
+  description: string;
+}
+
 export interface Project {
   slug: string;
+  category: CategorySlug;
   title: string;
-  category: string;
   year: string;
-  description: string;
-  tech: string[];
-  hero: string;
-  heroAspect?: string;
-  heroVideo?: string;
+  /** Homepage card copy */
+  summary: string;
+  role: string;
+  /** e.g. "Live", "In development", "Concept". Hidden when not set. */
+  status?: string;
+  tools: string[];
+  liveUrl?: string;
   cardImage?: string;
+  /** Fades in over cardImage on hover */
+  cardHoverImage?: string;
   cardVideo?: string;
-  overview?: string;
-  problem: string;
-  research?: string;
-  solution: string;
-  images?: string[];
+  /** The case study title: says what the project is about, not its name */
+  headline: string;
+  intro: string;
+  hero: Media;
+  heroCaption?: string;
+  sections: Section[];
 }
+
+const image = (
+  src: string,
+  alt: string,
+  width: number,
+  height: number
+): ImageMedia => ({ type: "image", src, alt, width, height });
 
 export const projects: Project[] = [
   {
+    slug: "moth",
+    category: "stores",
+    title: "Moth",
+    year: "2026",
+    summary: "A lamp shop with one light switch. Turn it off and every lamp comes on.",
+    role: "Design and front end, online shop",
+    status: "Concept",
+    tools: ["Next.js", "React", "Plain CSS"],
+    liveUrl: "https://moth-lamps.vercel.app",
+    cardImage: "/screens/moth/home-on.webp",
+    cardHoverImage: "/screens/moth/home-off.webp",
+    headline: "A lamp shop with one light switch",
+    intro:
+      "Moth is a concept shop for people who hate the big light. Flip the switch in the header and the whole shop goes dark, then every lamp in it comes on.",
+    hero: {
+      type: "switch",
+      on: image(
+        "/screens/moth/home-on.webp",
+        "Moth home page in daylight: a red lamp, switched off, against a pale blue wall. The headline reads Turn off the big light.",
+        2160,
+        1350
+      ),
+      off: image(
+        "/screens/moth/home-off.webp",
+        "The same page in the dark: the red lamp is lit and the wall glows. The headline reads There. Much better.",
+        2160,
+        1350
+      ),
+      onSmall: image("/screens/moth/m-home-on.webp", "", 1170, 2532),
+      offSmall: image("/screens/moth/m-home-off.webp", "", 1170, 2532),
+      turnOff: "Turn off the big light",
+      turnOn: "Turn it back on",
+    },
+    sections: [
+      {
+        heading: "Lamps are sold with the lights on",
+        body: [
+          "A lamp on a white background shows you its shape. It doesn't show you the thing you're buying it for, which is what it does to a dark room.",
+          "I wanted the shop itself to answer that. So the interface has one idea: a switch in the header called Big light. It works on every page, and the shop remembers how you left it.",
+        ],
+      },
+      {
+        heading: "Two states, one layout",
+        body: [
+          "When the light goes off, only the colour and the photograph change. Nothing moves. The lamp stays exactly where it was, so the only thing you notice is the light.",
+          "That puts the weight on the photography. Every finish needs two shots from the same camera position, one off and one lit. If they don't line up, the lamp jumps when the page fades between them.",
+          "Lamps warm up in 620 milliseconds and go out in 260.",
+        ],
+        media: {
+          type: "video",
+          src: "/screens/moth/switch.mp4",
+          poster: "/screens/moth/shop-on.webp",
+          alt: "The Moth shop page. The header switch is pressed, the page goes dark and all the lamps light up, then it is pressed again.",
+          width: 1440,
+          height: 900,
+        },
+        caption: "The shop page. Same grid, same lamps, one switch.",
+      },
+      {
+        heading: "Each lamp has its own switch",
+        body: [
+          "On a product page the lamp follows the big light, until you use its own controls. From then on it does what you told it.",
+          "So you can light one lamp in a bright shop, or leave the shop dark and see that lamp switched off. A third photo shows it at home, in a room.",
+        ],
+        media: image(
+          "/screens/moth/pdp-own.webp",
+          "The Pom product page with the big light on. The page is white, but the lamp photo is dark and the lamp is lit.",
+          2160,
+          1350
+        ),
+        caption: "Big light on, Pom lit by its own switch.",
+      },
+      {
+        heading: "The palette is a temperature scale",
+        body: [
+          "The colours come from light: cool blues for daylight, warm yellows for a bulb, and a deep oxblood for the room at night. Components ask for a role, such as background or action, and the roles swap when the switch flips. That's how one set of components covers both states.",
+          "On the home page the same idea becomes something to play with. A slider runs from 1800K, “A candle, about to go out,” to 6500K, “The big light in a rented flat.”",
+        ],
+        media: {
+          type: "row",
+          items: [
+            image(
+              "/screens/moth/kelvin-1800.webp",
+              "The slider at 1800K on an orange background.",
+              2160,
+              1244
+            ),
+            image(
+              "/screens/moth/kelvin-6500.webp",
+              "The slider at 6500K on a pale blue background.",
+              2160,
+              1244
+            ),
+          ],
+        },
+        caption: "Both ends of the slider. It explains kelvin without a chart.",
+      },
+      {
+        heading: "If it's round, you can press it",
+        body: [
+          "Photos have square corners and buttons are pills, so you can tell what's clickable without being told. Thin lines divide the grid instead of cards and shadows, which leaves the lamps to do the work.",
+          "The small moments got the same care. If you miss something at checkout, the message says what to type and the cursor goes to the first problem.",
+        ],
+        media: {
+          type: "row",
+          shape: "phone",
+          items: [
+            image(
+              "/screens/moth/m-home-off.webp",
+              "Moth home page on a phone with the big light off.",
+              1170,
+              2532
+            ),
+            image(
+              "/screens/moth/m-shop-off.webp",
+              "Moth shop page on a phone with every lamp lit.",
+              1170,
+              2532
+            ),
+            image(
+              "/screens/moth/m-pdp-on.webp",
+              "Moth product page on a phone with the big light on.",
+              1170,
+              2532
+            ),
+          ],
+        },
+        caption: "Home, shop and product pages on a phone.",
+      },
+      {
+        heading: "What's real and what isn't",
+        body: [
+          "The site is live and you can use it, but nothing is for sale. The brand is fictional, the product photos are AI-generated, and there's no backend or payment. Checkout says so too. That also means there are no sales or user numbers to show.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "codey",
+    category: "products",
     title: "Codey",
-    category: "Kids App",
     year: "2025",
-    description:
-      "A coding app built from the ground up for children aged 3–6 — where play teaches logic, and pre-readers can navigate on their own.",
-    tech: ["Figma", "Prototyping", "User Research"],
-    hero: "/screens/codey/Onboarding%20Codey.webp",
-    heroAspect: "2048 / 1869",
+    summary: "A coding app for children aged 3 to 6 that teaches one idea at a time.",
+    role: "Product design, mobile app",
+    tools: ["Figma", "Prototyping"],
     cardImage: "/screens/codey/codey%20mockup%20main%20page.png",
-    problem:
-      "Most coding apps for young children aren't actually built for young children. Tools like Scratch and Tynker introduce too much complexity too soon — overwhelming kids aged 3–6 who are still learning to read, let alone parse logic blocks. The result: kids lose interest fast, and parents give up.",
-    research:
-      "I ran a competitor analysis across the leading kids' coding platforms, looking at onboarding flows, lesson structure, visual language, and reward systems. The pattern was clear — these apps were designed for older kids (7+) and retrofitted for younger ones. Nothing felt genuinely built for a 3–6 year-old's attention span, motor skills, or comprehension level.",
-    solution:
-      "I designed Codey around a Duolingo-style learning model — bite-sized lessons, instant feedback, streaks, and a clear sense of progression. Each \"level\" teaches a single concept through play, not instruction. The interface is touch-friendly, icon-led, and stripped of any text-heavy elements so pre-readers can navigate independently. The result is an app that feels like a game first and a lesson second — exactly how kids that age actually learn.",
-    images: [
-      "/screens/codey/Codey%20Design%20Portfolio.webp",
+    headline: "Teaching code to kids who are still learning to read",
+    intro:
+      "Codey is a coding app for children aged 3 to 6. It teaches one idea at a time, through play, so it feels like a game first and a lesson second.",
+    hero: image(
       "/screens/codey/Codey%201.webp",
-      "/screens/codey/Codey%20Design%20Portfolio%20%281%29.webp",
-    ],
-  },
-  {
-    slug: "servease",
-    title: "Servease",
-    category: "On-Demand Service Booking App",
-    year: "2025",
-    description:
-      "An on-demand booking app that connects users with trusted local service providers — plumbers, electricians, stylists — in just three steps.",
-    tech: ["Figma", "Prototyping", "User Research"],
-    hero: "/screens/Servease/Home%20Design%20Portfolio.webp",
-    heroAspect: "2048 / 1937",
-    cardImage: "/screens/Servease/Servease%20Design%20Portfolio%20%281%29.webp",
-    problem:
-      "Finding reliable service providers — plumbers, electricians, stylists — still relies on word-of-mouth or offline hustle. It's slow, inconsistent, and out of step with how digital-first users expect to get things done.",
-    research:
-      "I studied how ride-hailing apps like InDrive solved a similar matching problem — connecting users to nearby providers in real time with minimal friction. The takeaway: people don't want a directory, they want a match. The booking experience needed to collapse into a few clear steps, with enough live feedback to build trust before money or time was committed.",
-    solution:
-      "I designed Servease around a three-step flow: Request → Match → Confirm. Users describe what they need through a flexible request form and see nearby available providers instantly. A live matching screen with real-time status updates removes the anxiety of \"did this actually go through?\" On the back end, I designed an admin dashboard for approving providers, managing categories, and tracking requests. Stakeholders greenlit the product for development after the first review — citing the flow's clarity and visual polish.",
-    images: [
-      "/screens/Servease/Home%20Design%20Portfolio.webp",
-      "/screens/Servease/Cat%20Design%20Portfolio.webp",
-      "/screens/Servease/Admin%20Dashboard%20-%20Design%20Portfolio.webp",
-      "/screens/Servease/Dispute%20Resolution%20-%20Design%20Portfolio.webp",
-    ],
-  },
-  {
-    slug: "wallify",
-    title: "Wallify",
-    category: "Wallpaper App · Exploration",
-    year: "2025",
-    description:
-      "A small exploration into a calm, minimal wallpaper app — where the visuals take the spotlight and the interface gets out of the way.",
-    tech: ["Figma", "Prototyping", "UI Exploration"],
-    hero: "/screens/Wallify/Wallify%20Home%20Page%20Design%20Portfolio.webp",
-    heroAspect: "1749 / 1413",
-    cardImage: "/screens/Wallify/Wallify%20Background.webp",
-    overview:
-      "Wallify was a personal exploration into designing a calm, minimal wallpaper experience. Most wallpaper apps drown users in endless scrolling and cluttered menus, burying the very thing people came for — the visuals. I wanted to flip that: an app where the wallpapers take the spotlight, and the interface gets out of the way. The result is a clean, intuitive browsing experience that feels less like searching and more like discovering.",
-    problem:
-      "Most wallpaper apps drown users in endless scrolling and cluttered menus, burying the very thing people came for — the visuals.",
-    solution:
-      "A clean, intuitive browsing experience where wallpapers take the spotlight and the interface gets out of the way — discovery over search.",
-    images: [
-      "/screens/Wallify/Wallify%20Home%20Page%20Design%20Portfolio.webp",
-      "/screens/Wallify/Wallpaper%20from%20Design%20Portfolio.webp",
-      "/screens/Wallify/Favourite%20Wallpaper%20from%20Design%20Portfolio.webp",
-      "/screens/Wallify/Favourite%20Wallpaper%20from%20Design%20Portfolio%20%281%29.webp",
+      "Two Codey screens: a welcome screen with a waving robot, and a home screen with progress, a daily streak and the next lesson.",
+      2048,
+      1869
+    ),
+    sections: [
+      {
+        heading: "Made for seven, handed to three",
+        body: [
+          "Tools like Scratch and Tynker bring in too much, too soon, for a child who is still learning to read. Kids lose interest fast, and parents give up.",
+          "I compared the leading kids' coding platforms on onboarding, lesson structure, visual language and rewards. The pattern was clear. They were designed for children of 7 and up, then adjusted for younger ones. Nothing felt built for the attention span or motor skills of a 3 to 6 year old.",
+        ],
+      },
+      {
+        heading: "One idea per level",
+        body: [
+          "I borrowed the shape of Duolingo: short lessons, instant feedback, streaks and a clear sense of moving forward. Each level teaches a single concept, such as loops, and the child learns it by doing it.",
+          "Code is something you drag. Each kind of block has its own colour, and there's one place to drop it. A path of finished lessons shows how far you've come.",
+        ],
+        media: image(
+          "/screens/codey/Codey%20Design%20Portfolio.webp",
+          "Two Codey screens: a loops lesson with coloured code blocks to drag, and a challenges screen with badges and a learning path.",
+          2048,
+          1869
+        ),
+        caption: "A lesson on loops, and the path of what's done and what's next.",
+      },
+      {
+        heading: "Finishing feels like winning",
+        body: [
+          "Every lesson ends on a celebration. The trophy and the badge say well done before any words do, and the points and streak underneath give a reason to come back tomorrow.",
+          "One big button leads to the next lesson, so there's never a question about where to go.",
+        ],
+        media: image(
+          "/screens/codey/Codey%20Design%20Portfolio%20%281%29.webp",
+          "Codey lesson complete screen with a trophy, a Loop Master badge, points gained and a Next Lesson button.",
+          2048,
+          1931
+        ),
+        caption: "The end of a lesson: a trophy, a badge and one next step.",
+      },
+      {
+        heading: "A friend, not an instructor",
+        body: [
+          "The robot greets you, sits beside your progress and offers hints during a lesson. Around it, the interface leans on icons, colour and touch-friendly controls, for small hands and new readers.",
+        ],
+        media: image(
+          "/screens/codey/Onboarding%20Codey.webp",
+          "Codey splash screen in deep blue beside the welcome screen with the robot, a rocket and a Get Started button.",
+          2048,
+          1869
+        ),
+        caption: "The first two screens a child sees.",
+      },
     ],
   },
   {
     slug: "plug",
+    category: "products",
     title: "Plug",
-    category: "Recommendation App",
     year: "2025",
-    description:
-      "A dedicated space for friend-to-friend recommendations across movies, music, and shows — where the things your people swear by don't get lost in the chat.",
-    tech: ["Figma", "Prototyping", "User Research"],
-    hero: "/screens/Plug/recoomendation%20app%20video.mp4",
-    heroVideo: "/screens/Plug/recoomendation%20app%20video.mp4",
-    cardVideo: "/screens/Plug/recoomendation%20app%20video.mp4",
-    problem:
-      "Recommendations between friends already happen constantly — but they live in fragmented places. A movie tip buried in a WhatsApp chat. A song name screenshotted and forgotten. A show someone swore by months ago, lost to the scroll. There's no single place to send, save, and act on the things the people you actually trust are recommending.",
-    research:
-      "I looked at how recommendations move between friends today — group chats, story replies, screenshots, voice notes — and where they break down. The pattern was clear: the sharing part isn't broken, the holding onto it part is. Existing platforms like Letterboxd and Goodreads solve cataloging but not the social handoff. Messaging apps solve the handoff but lose everything in the noise.",
-    solution:
-      "I designed Plug as a dedicated space for friend-to-friend recommendations across movies, music, and shows. Friends send each other recs directly into a personal queue — no scrolling back through chats to find what someone mentioned weeks ago. Each item shows who sent it, when, and a quick note on why. The interface keeps the social signal front and center: you're not browsing a catalog, you're working through what your people think is worth your time.",
-    images: [],
+    summary: "One place for the films, music and shows your friends recommend.",
+    role: "Product design and prototype, mobile app",
+    tools: ["Figma", "Prototyping"],
+    cardVideo: "/screens/Plug/plug-demo.mp4",
+    headline: "A home for the things your friends tell you to watch",
+    intro:
+      "Friends recommend things all the time, and most of it gets lost in the chat. Plug gives those films, songs and shows one place to land.",
+    hero: {
+      type: "video",
+      src: "/screens/Plug/plug-demo.mp4",
+      poster: "/screens/Plug/plug-poster.webp",
+      alt: "A walkthrough of the Plug prototype: browsing the inbox, sending a film to two friends, sending a song, then the activity and profile screens.",
+      width: 1660,
+      height: 1080,
+    },
+    heroCaption: "The working prototype, running in the iPhone simulator.",
+    sections: [
+      {
+        heading: "The sharing part isn't broken",
+        body: [
+          "A film tip is buried in WhatsApp. A song gets screenshotted and forgotten. A show someone swore by months ago is lost to the scroll.",
+          "I looked at how recommendations move between friends: group chats, story replies, screenshots, voice notes. People share plenty. The part that fails is holding onto it.",
+        ],
+      },
+      {
+        heading: "Two kinds of app, half the job each",
+        body: [
+          "Letterboxd and Goodreads are good at keeping a catalogue, but not at one friend handing something to another. Messaging apps handle the handoff, then lose it in the noise.",
+          "Plug sits between them. It's a direct message that stays put.",
+        ],
+      },
+      {
+        heading: "Pick it, send it, say why",
+        body: [
+          "Sending takes three steps: choose the thing, choose the friends, add a note. You can send to several people at once.",
+          "The note is optional. There are quick tags such as Weekend Watch and Gym Vibe for when a full sentence is too much effort.",
+        ],
+        media: {
+          type: "row",
+          shape: "phone",
+          items: [
+            image(
+              "/screens/Plug/plug-pick.webp",
+              "Plug screen titled What are you recommending, with search and tabs for music, movie and TV.",
+              524,
+              1030
+            ),
+            image(
+              "/screens/Plug/plug-friends.webp",
+              "Plug screen titled Who is this for, with two friends selected and a Continue button.",
+              524,
+              1030
+            ),
+            image(
+              "/screens/Plug/plug-note.webp",
+              "Plug screen titled Add a Note, with a text field and three quick tags.",
+              524,
+              1030
+            ),
+          ],
+        },
+        caption: "The whole sending flow.",
+      },
+      {
+        heading: "An inbox, not a catalogue",
+        body: [
+          "What your friends send arrives in an inbox. The person comes first, then the thing, then their note. You're not browsing a library. You're working through what your people think is worth your time.",
+          "Each one asks for a simple decision, accept or ignore, so the list doesn't become another pile. A separate activity screen keeps track of what you sent, to whom and when.",
+        ],
+        media: {
+          type: "row",
+          shape: "phone",
+          items: [
+            image(
+              "/screens/Plug/plug-inbox.webp",
+              "Plug inbox showing a film recommended by a friend, with their note and Ignore and Accept buttons.",
+              524,
+              1030
+            ),
+            image(
+              "/screens/Plug/plug-inbox-song.webp",
+              "Plug inbox showing a song recommended by a friend, with Ignore and Accept buttons.",
+              524,
+              1030
+            ),
+            image(
+              "/screens/Plug/plug-activity.webp",
+              "Plug activity screen listing sent songs and films, who they went to and when.",
+              524,
+              1030
+            ),
+          ],
+        },
+        caption: "A film and a song waiting in the inbox, and the record of what was sent.",
+      },
+    ],
+  },
+  {
+    slug: "servease",
+    category: "products",
+    title: "Servease",
+    year: "2025",
+    summary: "Book a trusted plumber, electrician or stylist in three steps.",
+    role: "Product design, mobile app and admin dashboard",
+    tools: ["Figma", "Prototyping"],
+    cardImage: "/screens/Servease/Home%20Design%20Portfolio.webp",
+    headline: "Booking a plumber the way you'd book a ride",
+    intro:
+      "Servease connects people with trusted local providers, from plumbers to stylists. You say what you need, get matched and confirm.",
+    hero: image(
+      "/screens/Servease/Home%20Design%20Portfolio.webp",
+      "Two Servease home screens with a map, service categories, an instructions field and an offer your price field.",
+      2048,
+      1937
+    ),
+    sections: [
+      {
+        heading: "Finding someone still runs on word of mouth",
+        body: [
+          "If you need an electrician, you ask around. It's slow and inconsistent, and it's out of step with how people get everything else done on their phones.",
+        ],
+      },
+      {
+        heading: "People want a match, not a directory",
+        body: [
+          "I studied how ride-hailing apps like InDrive connect people to someone nearby in real time, with very little effort. What people want from that moment is a match, not a directory to search.",
+          "That gave me the structure: request, match, confirm. It also set the bar for trust. You should be able to see what's happening before you commit time or money.",
+        ],
+      },
+      {
+        heading: "The request does the work",
+        body: [
+          "Services vary far more than rides do, so the form has to be flexible. You pick a category, describe the job in your own words and offer a price. It all sits on the home screen, so there's nothing to dig for.",
+          "On the other side, the request card puts the amount, date and location together, with a 30 second window to accept. Chat and call are right there if something needs clearing up.",
+        ],
+        media: image(
+          "/screens/Servease/Cat%20Design%20Portfolio.webp",
+          "Two Servease screens: a request card over a map with amount, date, location and Accept and Decline buttons, and a service categories screen.",
+          2048,
+          1937
+        ),
+        caption: "A request waiting for an answer, and the full list of categories.",
+      },
+      {
+        heading: "Trust needs a back office",
+        body: [
+          "A marketplace like this only works if someone is looking after it. I designed an admin dashboard for approving providers, managing categories and tracking requests.",
+          "Disputes get their own screen, because that's the moment people decide whether to use the app again.",
+        ],
+        media: image(
+          "/screens/Servease/Admin%20Dashboard%20-%20Design%20Portfolio.webp",
+          "Servease admin dashboard with user, dispute and revenue totals above a list of recent activity.",
+          2048,
+          1566
+        ),
+        caption: "The dashboard, shown with sample data.",
+      },
+      {
+        heading: "Where it got to",
+        body: [
+          "Stakeholders greenlit Servease for development after the first review. They pointed to how clear the flow was and how finished it looked.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wallify",
+    category: "products",
+    title: "Wallify",
+    year: "2025",
+    summary: "A calm wallpaper app where the pictures do the talking.",
+    role: "Interface design",
+    status: "Personal exploration",
+    tools: ["Figma", "Prototyping"],
+    cardImage: "/screens/Wallify/Wallify%20Background.webp",
+    headline: "A wallpaper app that gets out of the way",
+    intro:
+      "Wallify is a small personal exploration. I wanted to see how calm a wallpaper app could be if the pictures were the interface.",
+    hero: image(
+      "/screens/Wallify/Wallify%20Home%20Page%20Design%20Portfolio.webp",
+      "Wallify home page: six large wallpaper collections in a grid under a simple header.",
+      1749,
+      1413
+    ),
+    sections: [
+      {
+        heading: "Too much app, not enough picture",
+        body: [
+          "Most wallpaper apps drown you in endless scrolling and cluttered menus. They bury the one thing you came for.",
+          "I flipped it. The home page is a handful of large collections. Search, favourites and settings are still there, but they stay quiet in the header.",
+        ],
+      },
+      {
+        heading: "One picture, one main button",
+        body: [
+          "Open a wallpaper and the picture takes most of the space. Set as Wallpaper is the only coloured button, because it's the reason you're there. Saving, downloading and sharing sit underneath as icons.",
+          "The details stop at resolution and category. That's enough to decide.",
+        ],
+        media: image(
+          "/screens/Wallify/Wallpaper%20from%20Design%20Portfolio.webp",
+          "Wallify wallpaper page: a large aerial photo of a boat beside its details and an orange Set as Wallpaper button.",
+          1749,
+          1413
+        ),
+      },
+      {
+        heading: "An empty page that points somewhere",
+        body: [
+          "Before you've saved anything, favourites would be a dead end. It says what the page is for and sends you back to the pictures.",
+        ],
+        media: image(
+          "/screens/Wallify/Favourite%20Wallpaper%20from%20Design%20Portfolio.webp",
+          "Wallify favourites page with nothing saved yet and a Browse Wallpapers button.",
+          2048,
+          1655
+        ),
+      },
+    ],
   },
 ];
+
+const allCategories: Category[] = [
+  {
+    slug: "stores",
+    title: "E-commerce stores",
+    description: "Online shops I've designed and built.",
+  },
+  {
+    slug: "products",
+    title: "Products",
+    description: "Apps and product design, from the first idea to the prototype.",
+  },
+  {
+    slug: "websites",
+    title: "Websites",
+    description: "Sites I've designed and built.",
+  },
+];
+
+/** Categories with their projects. Empty ones stay hidden until they have work. */
+export const categories = allCategories
+  .map((category) => ({
+    ...category,
+    projects: projects.filter((p) => p.category === category.slug),
+  }))
+  .filter((category) => category.projects.length > 0);
