@@ -39,7 +39,7 @@ export default async function ProjectPage({ params }: PageProps) {
       rel="noopener noreferrer"
       className="inline-block py-3 text-[15px] font-medium text-[#6aafff] transition-colors hover:text-[#f5f5f5]"
     >
-      Visit the live site
+      {project.liveLabel ?? "Visit the live site"}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );

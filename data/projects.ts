@@ -6,16 +6,20 @@ export interface ImageMedia {
   height: number;
 }
 
+export interface VideoMedia {
+  type: "video";
+  src: string;
+  poster?: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export type Media =
   | ImageMedia
-  | {
-      type: "video";
-      src: string;
-      poster?: string;
-      alt: string;
-      width: number;
-      height: number;
-    }
+  | VideoMedia
+  /** A phone clip on a plain color, with stills beside it if needed. */
+  | { type: "phones"; background: string; clip: VideoMedia; stills?: ImageMedia[] }
   /** Images side by side. "phone" rounds the corners and caps the width. */
   | { type: "row"; items: ImageMedia[]; shape?: "phone" }
   /** Two aligned shots of the same screen that fade into each other. */
@@ -57,6 +61,8 @@ export interface Project {
   status?: string;
   tools: string[];
   liveUrl?: string;
+  /** Link text for liveUrl. Defaults to "Visit the live site". */
+  liveLabel?: string;
   cardImage?: string;
   /** Fades in over cardImage on hover */
   cardHoverImage?: string;
@@ -315,6 +321,46 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "finlake-website",
+    category: "websites",
+    title: "Finlake website",
+    year: "2026",
+    summary: "A website that explains nine banking products to banks and fintechs.",
+    tools: ["Next.js", "React", "TypeScript"],
+    liveUrl: "https://finlakeweb.vercel.app/",
+    cardImage: "/screens/finlake-website/home.webp",
+    headline: "Explaining nine banking products on one website",
+    intro: "Finlake sells the software behind a bank: accounts, loans, cards, a mobile app and more. I designed and built the website that explains what each part does.",
+    hero: image("/screens/finlake-website/home.webp", "The Finlake homepage with the headline Banking-as-a-Service for Africa between two columns of folded blue ribbons.", 2160, 1350),
+    sections: [
+      {
+        heading: "Showing the software",
+        body: [
+          "Some of the product names, like Core Banking and TMS, don't tell you much if you haven't bought this kind of software before. I could have written a paragraph for each one, but nine paragraphs is a lot to get through.",
+          "So each product gets a sentence or two and a picture of what it looks like in use. Most of the pictures move. In KYC, the checks pass one after the other until the account is approved. In Cards, you see a card get blocked.",
+        ],
+        media: { type: "video", src: "/screens/finlake-website/modules.mp4", poster: "/screens/finlake-website/modules.webp", alt: "Scrolling through the products on the Finlake site: identity checks pass one by one, loan repayments fill in, and a bank card changes from active to blocked.", width: 1440, height: 900 },
+        caption: "KYC, loans and cards, each showing what the software does.",
+      },
+      {
+        heading: "Keeping your place in a long list",
+        body: [
+          "Nine products make a long page, and it's easy to forget how much is left. On a computer the full list stays beside you as you scroll and marks the one you're on, so you can also jump straight to the one you came for.",
+          "There's no room for that list on a phone. There, each product becomes a card with the picture first and the text under it.",
+        ],
+        media: { type: "row", shape: "phone", items: [image("/screens/finlake-website/phone-home.webp", "The Finlake homepage on a phone.", 780, 1688), image("/screens/finlake-website/phone-modules.webp", "The start of the product list on a phone, with Core Banking first.", 780, 1688), image("/screens/finlake-website/phone-kyc.webp", "The KYC and Loan Management cards on a phone, each with a picture above the text.", 780, 1688)] },
+      },
+      {
+        heading: "Helping people pick a first one",
+        body: [
+          "A bank doesn't need all nine on day one, and a small lender may never need most of them. Seeing the whole list could make Finlake look bigger than what they came for.",
+          "So one section starts from who you are. You choose commercial bank, microfinance bank, fintech or a brand adding finance, and it suggests the products to begin with. Each suggestion links to more about that product.",
+        ],
+        media: image("/screens/finlake-website/start.webp", "The Find your starting point section with Commercial banks open, showing its recommended modules, and three other types of business beside it.", 2160, 1350),
+      },
+    ],
+  },
+  {
     slug: "thumbly",
     category: "products",
     title: "Thumbly",
@@ -416,6 +462,104 @@ export const projects: Project[] = [
         heading: "What I still don't know",
         body: [
           "The 54 thumbnails show what FC creators do. They don't show what gets more clicks, because only the channel owner can see those numbers. So I can't say a Thumbly layout will get you more views. It gets you to a finished thumbnail quicker, with the pieces FC viewers are used to seeing.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "finlake",
+    category: "products",
+    title: "Finlake",
+    year: "2026",
+    summary: "A mobile banking app for sending money, paying bills and managing cards.",
+    tools: ["Figma"],
+    liveUrl: "https://aws.amazon.com/marketplace/pp/prodview-2xoactjkvitee",
+    liveLabel: "See Finlake on AWS Marketplace",
+    cardImage: "/screens/finlake/overview.webp",
+    headline: "A banking app for sending money and paying bills",
+    intro: "Finlake makes software for banks, microfinance banks and fintechs. I designed the mobile app their customers use to move money, pay bills and manage their cards.",
+    hero: image("/screens/finlake/overview.webp", "Three Finlake app screens on a blue background: bank cards, the home page with a balance and payment buttons, and biometric settings.", 2160, 1350),
+    sections: [
+      {
+        heading: "What people open it for",
+        body: [
+          "Most of the time you open a bank app to check your balance, send money or buy airtime. So the balance is at the top of the home page with your last transactions under it, and Transfer, Top Up, Data and Pay Bills come right after. Your spending is further down, because it can wait.",
+          "Some transfers happen again and again, like rent. You can set one to repeat on the same page you send it from, so you don't have to know there's a separate feature for it.",
+        ],
+        media: { type: "phones", background: "#0f93d9", clip: { type: "video", src: "/screens/finlake/transfer.mp4", poster: "/screens/finlake/transfer.webp", alt: "The Finlake prototype. From the home page, Transfer opens a new transfer, a bank is picked, and the recurring switch shows fields for how often and when it ends.", width: 780, height: 1688 } },
+        caption: "The prototype, going from the home page to a transfer set to repeat.",
+      },
+      {
+        heading: "Lock or block",
+        body: [
+          "You might want to stop a card because you can't find it, or because you know it's gone. Lock is for the first one. It's a switch in the card's details, and you can turn it off when the card shows up. Block is permanent.",
+          "The trouble is that the two words sound almost the same. So before either one goes through, the app says what will happen to the card. Block gets a red button and Lock doesn't.",
+        ],
+        media: { type: "phones", background: "#0f93d9", clip: { type: "video", src: "/screens/finlake/cards.mp4", poster: "/screens/finlake/cards.webp", alt: "The Finlake prototype. A card is locked from its details after a message saying it is temporary, then blocked after a message saying it is permanent.", width: 780, height: 1688 } },
+        caption: "Locking a card in the prototype, then blocking it.",
+      },
+      {
+        heading: "Fingerprint for login, transfers or both",
+        body: [
+          "You might be happy to open the app with your fingerprint but still want to type a PIN before money leaves. One switch for everything would force you to choose, so login and transfers have their own.",
+          "Fingerprints also fail. If yours isn't recognised you can try again or use your PIN, and after three tries the app asks for the PIN anyway. If your phone doesn't have a fingerprint or face set up yet, the page says so and takes you to the phone's settings.",
+        ],
+        media: { type: "phones", background: "#0f93d9", clip: { type: "video", src: "/screens/finlake/bio.mp4", poster: "/screens/finlake/bio.webp", alt: "The Finlake prototype. Biometrics is turned on for login and transfers, then turned off for transfers only.", width: 780, height: 1688 }, stills: [image("/screens/finlake/bioerr.webp", "A message saying We didn't recognise that, with buttons to try again or use a PIN.", 780, 1688), image("/screens/finlake/bioset.webp", "A notice that biometrics isn't set up on this phone, with a button to open phone settings.", 780, 1688)] },
+        caption: "Turning it on, then off for transfers only. The other two are what you see when it fails or isn't set up.",
+      },
+      {
+        heading: "Checking who you are",
+        body: [
+          "A bank has to check your identity before it raises your limits, and that means a lot of questions. I split them up so each page asks about one thing, then put all your answers on one page to check before you send them.",
+          "The last page shows your new daily limits. That's what you were answering the questions for, so it should be the first thing you see when you finish.",
+        ],
+        media: { type: "row", shape: "phone", items: [image("/screens/finlake/kycok.webp", "A message confirming the National Identification Number was verified.", 780, 1688), image("/screens/finlake/attest.webp", "A review page listing nationality, ID check and address, each with an edit button.", 780, 1688), image("/screens/finlake/limits.webp", "The final page showing the new daily credit, daily debit and single debit limits.", 780, 1688)] },
+      },
+    ],
+  },
+  {
+    slug: "wearhouse",
+    category: "products",
+    title: "WearHouse",
+    year: "2026",
+    summary: "A shopping app for buying clothes from many Nigerian sellers in one place.",
+    tools: ["Figma"],
+    cardImage: "/screens/wearhouse/overview.webp",
+    headline: "Buying clothes from sellers you don't know yet",
+    intro: "WearHouse is a shopping app that brings Nigerian clothing sellers into one place. I designed how you find clothes, ask the seller about them and pay for everything together.",
+    hero: image("/screens/wearhouse/overview.webp", "Three WearHouse screens on a dark green background: the home page with clothes to buy, a chat with a seller about a T-shirt, and a cart split by seller.", 2160, 1350),
+    sections: [
+      {
+        heading: "Who are you buying from?",
+        body: [
+          "In a normal shop app, everything comes from one shop. On WearHouse, two shirts next to each other can come from two different people. That gives you more to choose from, but you may not have heard of either of them.",
+          "So the seller's name is on the clothes from the home page. When you open something, you can see the seller's rating and message them from the same page.",
+        ],
+        media: { type: "phones", background: "#2b4640", clip: { type: "video", src: "/screens/wearhouse/browse.mp4", poster: "/screens/wearhouse/browse.webp", alt: "The WearHouse prototype. The home page scrolls through clothes with their sellers, a product opens, and the Message button beside the seller's rating opens a chat.", width: 780, height: 1688 } },
+        caption: "The prototype, from the home page to a product and then its seller.",
+      },
+      {
+        heading: "Asking before you pay",
+        body: [
+          "Photos don't tell you if the cotton is any good. In a market you'd pick it up and ask. Here you message the seller, and the item you're asking about stays at the top of the chat, so you never have to explain which one you mean.",
+          "You can also send the seller something else from the app and ask if they have it. I made that a proper step because the other way is taking a screenshot, leaving the chat and coming back with it.",
+        ],
+        media: { type: "phones", background: "#2b4640", clip: { type: "video", src: "/screens/wearhouse/ask.mp4", poster: "/screens/wearhouse/ask.webp", alt: "The WearHouse prototype. In a chat with a seller, Send A Product opens the clothes, a red jacket is picked and sent with the message Do you have this.", width: 780, height: 1688 }, stills: [image("/screens/wearhouse/chat.webp", "A chat with a seller. A black T-shirt is pinned at the top and the buyer asks if it is real cotton.", 780, 1688)] },
+        caption: "Sending an item to a seller, and a chat with the item pinned at the top.",
+      },
+      {
+        heading: "One cart, more than one delivery",
+        body: [
+          "If you buy from two sellers, two packages are coming and you're paying for both deliveries. A normal cart would add that up at the end and leave you wondering why delivery costs so much.",
+          "So the cart is split by seller, and each one has its own subtotal and delivery fee. You still check out once. The order page keeps the same groups, so you can tell what's coming from whom.",
+        ],
+        media: { type: "row", shape: "phone", items: [image("/screens/wearhouse/cart.webp", "The cart split by seller, with a subtotal and delivery fee under Lagos Vendor and Mainland Vendor below it.", 780, 1688), image("/screens/wearhouse/order.webp", "An order page with its items grouped by seller.", 780, 1688), image("/screens/wearhouse/orders.webp", "The orders list with one order shipped, one delivered and one failed.", 780, 1688)] },
+      },
+      {
+        heading: "Paying a stranger",
+        body: [
+          "Asking questions helps, but you're still sending money to someone you've never met. WearHouse is designed to hold your payment in escrow until the order is delivered.",
+          "That's easy to miss if it only shows up when you pay. So it's one of the first things you read when you open the app, before you've picked anything.",
         ],
       },
     ],

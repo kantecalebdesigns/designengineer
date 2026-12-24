@@ -86,7 +86,7 @@ Single page with dynamic project pages.
 - Project name, story-led serif headline, short intro, then the hero
 - Facts row: role, year, made with, status
 - Sections: a heading that makes a point on the left, plain text on the right, full-width media below with a caption
-- Media types: `image` (opens full screen), `video` (play and pause, waits under reduced motion), `row`, `switch` (fades between two aligned screenshots, used by Moth)
+- Media types: `image` (opens full screen), `video` (play and pause, waits under reduced motion), `row`, `phones` (a phone clip on a plain color, with optional stills), `switch` (fades between two aligned screenshots, used by Moth)
 - Footer links to the next project
 - Only publish facts that can be backed up. Open questions live in `../case-study-review/`, never on the site
 

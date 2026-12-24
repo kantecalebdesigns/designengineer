@@ -24,6 +24,31 @@ function Content({
       return <Clip media={media} />;
     case "switch":
       return <LightSwitch media={media}>{action}</LightSwitch>;
+    case "phones": {
+      const stills = media.stills ?? [];
+      return (
+        <div
+          style={{ backgroundColor: media.background }}
+          className="grid grid-cols-2 items-start justify-center gap-x-4 gap-y-8 rounded-xl px-5 py-10 md:flex md:gap-8 md:px-10 md:py-14"
+        >
+          <div className="col-span-2 mx-auto w-full max-w-[280px] md:mx-0">
+            <Clip media={media.clip} phone />
+          </div>
+          {stills.map((item) => (
+            <div
+              key={item.src}
+              className={`w-full max-w-[280px] ${stills.length === 1 ? "col-span-2 mx-auto md:mx-0" : ""}`}
+            >
+              <ZoomImage
+                image={item}
+                sizes="(min-width: 768px) 280px, 50vw"
+                className="rounded-[9%/4.5%]"
+              />
+            </div>
+          ))}
+        </div>
+      );
+    }
     case "row":
       return media.shape === "phone" ? (
         <div
