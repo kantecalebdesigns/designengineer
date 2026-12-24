@@ -40,7 +40,7 @@ export interface Section {
   caption?: string;
 }
 
-export type CategorySlug = "stores" | "products" | "websites";
+export type CategorySlug = "stores" | "products" | "websites" | "tools";
 
 export interface Category {
   slug: CategorySlug;
@@ -90,6 +90,7 @@ export const projects: Project[] = [
     year: "2026",
     summary:
       "A lamp shop with one light switch. Turn it off and every lamp comes on.",
+    role: "Design and code",
     tools: ["Next.js", "React", "Plain CSS"],
     liveUrl: "https://moth-lamps.vercel.app",
     cardImage: "/screens/moth/home-on.webp",
@@ -127,7 +128,7 @@ export const projects: Project[] = [
       {
         heading: "Two states, one layout",
         body: [
-          "When the light goes off, only the colour and the photograph change. Nothing moves. The lamp stays exactly where it was, so the only thing you notice is the light.",
+          "When the light goes off, the colours and the photographs change. On the home page the headline does too. The layout stays where it is, and the lamp stays exactly where it was, so the only thing you notice is the light.",
           "That puts the weight on the pictures. Every finish needs two, from exactly the same angle, one off and one lit. If they don't line up, the lamp jumps when the page fades between them.",
           "Lamps warm up in 620 milliseconds and go out in 260.",
         ],
@@ -159,7 +160,7 @@ export const projects: Project[] = [
         heading: "The palette is a temperature scale",
         body: [
           "The colours come from light: cool blues for daylight, warm yellows for a bulb, and a deep oxblood for the room at night. Components ask for a role, such as background or action, and the roles swap when the switch flips. That's how one set of components covers both states.",
-          "On the home page the same idea becomes something to play with. A slider runs from 1800K, “A candle, about to go out,” to 6500K, “The big light in a rented flat.”",
+          "The home page has a slider for it. It runs from 1800K, “A candle, about to go out,” to 6500K, “The big light in a rented flat.”",
         ],
         media: {
           type: "row",
@@ -181,10 +182,10 @@ export const projects: Project[] = [
         caption: "Both ends of the slider. It explains kelvin without a chart.",
       },
       {
-        heading: "If it's round, you can press it",
+        heading: "Square photos, round buttons",
         body: [
-          "Photos have square corners and buttons are pills, so you can tell what's clickable without being told. Thin lines divide the grid instead of cards and shadows, which leaves the lamps to do the work.",
-          "The small moments got the same care. If you miss something at checkout, the message says what to type and the cursor goes to the first problem.",
+          "Photos have square corners and buttons are pills, so it's hard to mistake one for the other. Thin lines divide the grid instead of cards and shadows.",
+          "If you miss something at checkout, the message says what to type and the cursor goes to the first problem.",
         ],
         media: {
           type: "row",
@@ -220,6 +221,7 @@ export const projects: Project[] = [
     title: "Skybridge Villa and Suites",
     year: "2026",
     summary: "A hotel website that takes bookings through WhatsApp.",
+    role: "Design and code",
     tools: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://skybridge-sable.vercel.app",
     cardImage: "/screens/skybridge/home.webp",
@@ -326,6 +328,7 @@ export const projects: Project[] = [
     title: "Finlake website",
     year: "2026",
     summary: "A website that explains nine banking products to banks and fintechs.",
+    role: "Design and code",
     tools: ["Next.js", "React", "TypeScript"],
     liveUrl: "https://finlakeweb.vercel.app/",
     cardImage: "/screens/finlake-website/home.webp",
@@ -343,20 +346,20 @@ export const projects: Project[] = [
         caption: "KYC, loans and cards, each showing what the software does.",
       },
       {
-        heading: "Keeping your place in a long list",
-        body: [
-          "Nine products make a long page, and it's easy to forget how much is left. On a computer the full list stays beside you as you scroll and marks the one you're on, so you can also jump straight to the one you came for.",
-          "There's no room for that list on a phone. There, each product becomes a card with the picture first and the text under it.",
-        ],
-        media: { type: "row", shape: "phone", items: [image("/screens/finlake-website/phone-home.webp", "The Finlake homepage on a phone.", 780, 1688), image("/screens/finlake-website/phone-modules.webp", "The start of the product list on a phone, with Core Banking first.", 780, 1688), image("/screens/finlake-website/phone-kyc.webp", "The KYC and Loan Management cards on a phone, each with a picture above the text.", 780, 1688)] },
-      },
-      {
         heading: "Helping people pick a first one",
         body: [
           "A bank doesn't need all nine on day one, and a small lender may never need most of them. Seeing the whole list could make Finlake look bigger than what they came for.",
           "So one section starts from who you are. You choose commercial bank, microfinance bank, fintech or a brand adding finance, and it suggests the products to begin with. Each suggestion links to more about that product.",
         ],
         media: image("/screens/finlake-website/start.webp", "The Find your starting point section with Commercial banks open, showing its recommended modules, and three other types of business beside it.", 2160, 1350),
+      },
+      {
+        heading: "Keeping your place in a long list",
+        body: [
+          "Nine products make a long page, and it's easy to forget how much is left. On a computer the full list stays beside you as you scroll and marks the one you're on, so you can also jump straight to the one you came for.",
+          "There's no room for that list on a phone. There, each product becomes a card with the picture first and the text under it.",
+        ],
+        media: { type: "row", shape: "phone", items: [image("/screens/finlake-website/phone-home.webp", "The Finlake homepage on a phone.", 780, 1688), image("/screens/finlake-website/phone-kyc.webp", "The KYC and Loan Management cards on a phone, each with a picture above the text.", 780, 1688), image("/screens/finlake-website/phone-cards.webp", "The Cards product on a phone, with a picture of a blocked bank card above the text.", 780, 1688)] },
       },
     ],
   },
@@ -366,6 +369,7 @@ export const projects: Project[] = [
     title: "Thumbly",
     year: "2026",
     summary: "A thumbnail maker for YouTubers who play EA SPORTS FC 27.",
+    role: "Design and code",
     tools: ["React", "TypeScript", "Konva", "Supabase"],
     liveUrl: "https://thumbly.world",
     cardImage: "/screens/thumbly/editor.webp",
@@ -387,14 +391,14 @@ export const projects: Project[] = [
         ],
         media: {
           type: "video",
-          src: "/screens/thumbly/make.mp4",
-          poster: "/screens/thumbly/editor.webp",
-          alt: "A player review layout is opened in Thumbly, the headline is changed to Best striker, the thumbnail is previewed at YouTube sizes and the export menu opens.",
+          src: "/screens/thumbly/make-v2.mp4",
+          poster: "/screens/thumbly/make-v2.webp",
+          alt: "In a Thumbly player review layout, the headline is changed to Best striker, the thumbnail is previewed at YouTube sizes and the export menu opens.",
           width: 1440,
           height: 900,
         },
         caption:
-          "Making a player review thumbnail, from picking the layout to downloading it.",
+          "Making a player review thumbnail, from the headline to the export menu.",
       },
       {
         heading: "Starting from the type of video",
@@ -494,7 +498,7 @@ export const projects: Project[] = [
         heading: "Lock or block",
         body: [
           "You might want to stop a card because you can't find it, or because you know it's gone. Lock is for the first one. It's a switch in the card's details, and you can turn it off when the card shows up. Block is permanent.",
-          "The trouble is that the two words sound almost the same. So before either one goes through, the app says what will happen to the card. Block gets a red button and Lock doesn't.",
+          "The two words sound almost the same, so before either one goes through, the app says what will happen to the card. Block gets a red button and Lock doesn't.",
         ],
         media: { type: "phones", background: "#0f93d9", clip: { type: "video", src: "/screens/finlake/cards.mp4", poster: "/screens/finlake/cards.webp", alt: "The Finlake prototype. A card is locked from its details after a message saying it is temporary, then blocked after a message saying it is permanent.", width: 780, height: 1688 } },
         caption: "Locking a card in the prototype, then blocking it.",
@@ -506,13 +510,13 @@ export const projects: Project[] = [
           "Fingerprints also fail. If yours isn't recognised you can try again or use your PIN, and after three tries the app asks for the PIN anyway. If your phone doesn't have a fingerprint or face set up yet, the page says so and takes you to the phone's settings.",
         ],
         media: { type: "phones", background: "#0f93d9", clip: { type: "video", src: "/screens/finlake/bio.mp4", poster: "/screens/finlake/bio.webp", alt: "The Finlake prototype. Biometrics is turned on for login and transfers, then turned off for transfers only.", width: 780, height: 1688 }, stills: [image("/screens/finlake/bioerr.webp", "A message saying We didn't recognise that, with buttons to try again or use a PIN.", 780, 1688), image("/screens/finlake/bioset.webp", "A notice that biometrics isn't set up on this phone, with a button to open phone settings.", 780, 1688)] },
-        caption: "Turning it on, then off for transfers only. The other two are what you see when it fails or isn't set up.",
+        caption: "Turning it on, then off for transfers only. The other two are what you see if it fails, or if your phone isn't set up for it.",
       },
       {
         heading: "Checking who you are",
         body: [
           "A bank has to check your identity before it raises your limits, and that means a lot of questions. I split them up so each page asks about one thing, then put all your answers on one page to check before you send them.",
-          "The last page shows your new daily limits. That's what you were answering the questions for, so it should be the first thing you see when you finish.",
+          "The last page shows your new daily limits, because that's what you were answering the questions for.",
         ],
         media: { type: "row", shape: "phone", items: [image("/screens/finlake/kycok.webp", "A message confirming the National Identification Number was verified.", 780, 1688), image("/screens/finlake/attest.webp", "A review page listing nationality, ID check and address, each with an edit button.", 780, 1688), image("/screens/finlake/limits.webp", "The final page showing the new daily credit, daily debit and single debit limits.", 780, 1688)] },
       },
@@ -580,42 +584,55 @@ export const projects: Project[] = [
     intro:
       "Codey is a coding app for children aged 3 to 6. It teaches one idea at a time, through play, so it feels like a game first and a lesson second.",
     hero: image(
-      "/screens/codey/Codey%201.webp",
+      "/screens/codey/start.webp",
       "Two Codey screens: a welcome screen with a waving robot, and a home screen with progress, a daily streak and the next lesson.",
-      2048,
-      1869,
+      1528,
+      1448,
     ),
     sections: [
       {
-        heading: "Made for seven, handed to three",
+        heading: "Most coding apps are made for older kids",
         body: [
           "Tools like Scratch and Tynker bring in too much, too soon, for a child who is still learning to read. Kids lose interest fast, and parents give up.",
-          "I compared the leading kids' coding platforms on onboarding, lesson structure, visual language and rewards. The pattern was clear. They were designed for children of 7 and up, then adjusted for younger ones. Nothing felt built for the attention span or motor skills of a 3 to 6 year old.",
+          "I compared the leading kids' coding platforms on onboarding, lesson structure, visual language and rewards. They were designed for children of 7 and up, then adjusted for younger ones. Nothing felt built for the attention span or motor skills of a 3 to 6 year old.",
         ],
       },
       {
         heading: "One idea per level",
         body: [
-          "I borrowed the shape of Duolingo: short lessons, instant feedback, streaks and a clear sense of moving forward. Each level teaches a single concept, such as loops, and the child learns it by doing it.",
-          "Code is something you drag. Each kind of block has its own colour, and there's one place to drop it. A path of finished lessons shows how far you've come.",
+          "I borrowed the shape of Duolingo: short lessons, instant feedback, streaks and a clear sense of moving forward. Each level is about one idea, such as loops, and the child learns it by doing it.",
+          "Children drag coloured blocks into one box at the bottom of the screen. A path of finished lessons shows how far they've come.",
         ],
-        media: image(
-          "/screens/codey/Codey%20Design%20Portfolio.webp",
-          "Two Codey screens: a loops lesson with coloured code blocks to drag, and a challenges screen with badges and a learning path.",
-          2048,
-          1869,
-        ),
-        caption:
-          "A lesson on loops, and the path of what's done and what's next.",
+        media: {
+          type: "phones",
+          background: "#74b3d8",
+          clip: {
+            type: "video",
+            src: "/screens/codey/lesson.mp4",
+            poster: "/screens/codey/lesson.webp",
+            alt: "Opening a Codey lesson on loops, dragging the repeat block and the move forward block into place, and reaching the lesson complete screen.",
+            width: 780,
+            height: 1688,
+          },
+          stills: [
+            image(
+              "/screens/codey/challenges.webp",
+              "Codey challenges screen with a level, earned badges and a path of finished lessons.",
+              780,
+              1688,
+            ),
+          ],
+        },
+        caption: "A lesson on loops from start to finish, and the path it adds to.",
       },
       {
-        heading: "Finishing feels like winning",
+        heading: "Something to show for finishing",
         body: [
-          "Every lesson ends on a celebration. The trophy and the badge say well done before any words do, and the points and streak underneath give a reason to come back tomorrow.",
-          "One big button leads to the next lesson, so there's never a question about where to go.",
+          "Every lesson ends with a trophy and a badge, so a child can tell they've done it without reading anything. The points and streak underneath give them a reason to come back tomorrow.",
+          "The big button goes straight to the next lesson.",
         ],
         media: image(
-          "/screens/codey/Codey%20Design%20Portfolio%20%281%29.webp",
+          "/screens/codey/lesson-done.webp",
           "Codey lesson complete screen with a trophy, a Loop Master badge, points gained and a Next Lesson button.",
           2048,
           1931,
@@ -623,17 +640,17 @@ export const projects: Project[] = [
         caption: "The end of a lesson: a trophy, a badge and one next step.",
       },
       {
-        heading: "A friend, not an instructor",
+        heading: "A robot that helps",
         body: [
-          "The robot greets you, sits beside your progress and offers hints during a lesson. Around it, the interface leans on icons, colour and touch-friendly controls, for small hands and new readers.",
+          "The robot greets you, sits beside your progress and gives hints during a lesson. The rest of the app uses icons, colour and touch-friendly controls, for small hands and new readers.",
         ],
         media: image(
-          "/screens/codey/Onboarding%20Codey.webp",
+          "/screens/codey/welcome.webp",
           "Codey splash screen in deep blue beside the welcome screen with the robot, a rocket and a Get Started button.",
-          2048,
-          1869,
+          1528,
+          1448,
         ),
-        caption: "The first two screens a child sees.",
+        caption: "The splash screen, then the welcome screen.",
       },
     ],
   },
@@ -660,21 +677,21 @@ export const projects: Project[] = [
     heroCaption: "The working prototype, running in the iPhone simulator.",
     sections: [
       {
-        heading: "The sharing part isn't broken",
+        heading: "Sharing is easy, keeping track isn't",
         body: [
-          "A film tip is buried in WhatsApp. A song gets screenshotted and forgotten. A show someone swore by months ago is lost to the scroll.",
-          "I looked at how recommendations move between friends: group chats, story replies, screenshots, voice notes. People share plenty. The part that fails is holding onto it.",
+          "A friend tells you about a film and it gets buried in WhatsApp. Someone sends you a song, you screenshot it and forget.",
+          "I looked at how recommendations move between friends: group chats, story replies, screenshots, voice notes. People share plenty. They just lose track of it.",
         ],
       },
       {
-        heading: "Two kinds of app, half the job each",
+        heading: "Why not Letterboxd or WhatsApp",
         body: [
-          "Letterboxd and Goodreads are good at keeping a catalogue, but not at one friend handing something to another. Messaging apps handle the handoff, then lose it in the noise.",
-          "Plug sits between them. It's a direct message that stays put.",
+          "Letterboxd and Goodreads are good at keeping a catalogue, but not at one friend handing something to another. In a messaging app you can hand it over, but it's gone a few messages later.",
+          "Plug sits between them. A friend sends you something directly, and it stays in one place.",
         ],
       },
       {
-        heading: "Pick it, send it, say why",
+        heading: "Three steps to send something",
         body: [
           "Sending takes three steps: choose the thing, choose the friends, add a note. You can send to several people at once.",
           "The note is optional. There are quick tags such as Weekend Watch and Gym Vibe for when a full sentence is too much effort.",
@@ -706,9 +723,9 @@ export const projects: Project[] = [
         caption: "The whole sending flow.",
       },
       {
-        heading: "An inbox, not a catalogue",
+        heading: "What your friends send you",
         body: [
-          "What your friends send arrives in an inbox. The person comes first, then the thing, then their note. You're not browsing a library. You're working through what your people think is worth your time.",
+          "What your friends send arrives in an inbox. The person comes first, then the thing, then their note.",
           "Each one asks for a simple decision, accept or ignore, so the list doesn't become another pile. A separate activity screen keeps track of what you sent, to whom and when.",
         ],
         media: {
@@ -745,7 +762,7 @@ export const projects: Project[] = [
     category: "products",
     title: "Wallify",
     year: "2025",
-    summary: "A calm wallpaper app where the pictures do the talking.",
+    summary: "A wallpaper app that opens on a few large collections.",
     role: "Interface design",
     status: "Personal exploration",
     tools: ["Figma", "Prototyping"],
@@ -753,44 +770,239 @@ export const projects: Project[] = [
     headline: "A wallpaper app that gets out of the way",
     intro:
       "Wallify is a small personal exploration. I wanted to see how calm a wallpaper app could be if the pictures were the interface.",
-    hero: image(
-      "/screens/Wallify/Wallify%20Home%20Page%20Design%20Portfolio.webp",
-      "Wallify home page: six large wallpaper collections in a grid under a simple header.",
-      1749,
-      1413,
-    ),
+    hero: {
+      type: "video",
+      src: "/screens/Wallify/browse.mp4",
+      poster: "/screens/Wallify/browse.webp",
+      alt: "Scrolling the Wallify home page and moving the pointer over collections, which fade to another picture.",
+      width: 1440,
+      height: 954,
+    },
+    heroCaption: "Moving over a collection fades to another picture.",
     sections: [
       {
-        heading: "Too much app, not enough picture",
+        heading: "The pictures come first",
         body: [
-          "Most wallpaper apps drown you in endless scrolling and cluttered menus. They bury the one thing you came for.",
-          "I flipped it. The home page is a handful of large collections. Search, favourites and settings are still there, but they stay quiet in the header.",
+          "A lot of wallpaper apps are endless scrolling and menus, when you only came for a picture.",
+          "So the home page is a handful of large collections. Search, favourites and settings are still there, up in the header.",
         ],
       },
       {
         heading: "One picture, one main button",
         body: [
-          "Open a wallpaper and the picture takes most of the space. Set as Wallpaper is the only coloured button, because it's the reason you're there. Saving, downloading and sharing sit underneath as icons.",
-          "The details stop at resolution and category. That's enough to decide.",
+          "Open a wallpaper and the picture is the biggest thing on the page. Set as Wallpaper is the only coloured button, because it's the reason you're there. Saving, downloading and sharing sit underneath as icons.",
+          "Beside it there's a short description, the resolution and the category.",
         ],
         media: image(
-          "/screens/Wallify/Wallpaper%20from%20Design%20Portfolio.webp",
+          "/screens/Wallify/wallpaper.webp",
           "Wallify wallpaper page: a large aerial photo of a boat beside its details and an orange Set as Wallpaper button.",
-          1749,
-          1413,
+          1436,
+          1013,
         ),
       },
       {
-        heading: "An empty page that points somewhere",
+        heading: "When you haven't saved anything yet",
         body: [
-          "Before you've saved anything, favourites would be a dead end. It says what the page is for and sends you back to the pictures.",
+          "Before you've saved anything, the favourites page would be a dead end. So it says what the page is for and has a button back to the wallpapers.",
         ],
         media: image(
-          "/screens/Wallify/Favourite%20Wallpaper%20from%20Design%20Portfolio.webp",
+          "/screens/Wallify/favourites.webp",
           "Wallify favourites page with nothing saved yet and a Browse Wallpapers button.",
-          2048,
-          1655,
+          1683,
+          1113,
         ),
+      },
+    ],
+  },
+  {
+    slug: "pocket",
+    category: "tools",
+    title: "Pocket",
+    year: "2026",
+    summary: "A spending log that only needs to know how much.",
+    role: "Design and code",
+    tools: ["React", "TypeScript", "Tailwind CSS", "Postgres"],
+    liveUrl: "https://budget-app-delta-snowy.vercel.app",
+    liveLabel: "Open Pocket",
+    cardImage: "/screens/pocket/card-both.webp",
+    headline: "A spending log that only needs the amount",
+    intro:
+      "Pocket is for writing down what you spend, on your phone or your laptop. Say what it was, say how much, and it's logged.",
+    hero: {
+      type: "phones",
+      background: "#d9d2c1",
+      clip: {
+        type: "video",
+        src: "/screens/pocket/clip.mp4",
+        poster: "/screens/pocket/clip.webp",
+        alt: "Logging lunch for 3,500 naira and bus fare for 800 naira in Pocket, then opening the weekly summary.",
+        width: 780,
+        height: 1688,
+      },
+      stills: [
+        image(
+          "/screens/pocket/week.webp",
+          "Pocket summary for the week, with spending listed by category from groceries down to No category.",
+          780,
+          1688,
+        ),
+      ],
+    },
+    heroCaption:
+      "Logging two things, then looking at the week. The entries are examples.",
+    sections: [
+      {
+        heading: "The first version asked too much",
+        body: [
+          "Pocket started as a full budgeting app. You told it your income and your accounts, it split the month into needs, wants and savings, and it worked out what was safe to spend today.",
+          "But you couldn't log lunch until you'd found the right category for it, and the form wanted to know which account the money came from. All that budgeting only works if you keep logging, and I'd made logging the slow part.",
+        ],
+        media: {
+          type: "row",
+          shape: "phone",
+          items: [
+            image(
+              "/screens/pocket/first-home.webp",
+              "First version of Pocket: a home screen with a safe to spend today gauge, a daily check-in and a budget split.",
+              780,
+              1688,
+            ),
+            image(
+              "/screens/pocket/first-entry.webp",
+              "First version of the entry form, with needs, wants and savings tabs, a category grid, an account picker and a number pad.",
+              780,
+              1688,
+            ),
+            image(
+              "/screens/pocket/log.webp",
+              "Pocket now: two questions, what did you spend money on and how much, with optional categories below.",
+              780,
+              1688,
+            ),
+          ],
+        },
+        caption: "The first home screen, the first entry form, and Pocket now.",
+      },
+      {
+        heading: "So I took the budgeting out",
+        body: [
+          "Now it opens on the form. The amount is the only thing you have to fill in. If you skip the category, the entry still counts and shows up in the summary under No category.",
+        ],
+      },
+      {
+        heading: "On a laptop you don't need the mouse",
+        body: [
+          "The cursor is already in the first box when the page opens. Type what it was, press Enter, type the amount, press Enter again. On a phone it waits for you to tap, so the keyboard doesn't cover half the page before you've looked at it.",
+          "A phone and a laptop can share one log with a passcode. That only works for one person right now, so if you try Pocket, what you log stays on your device.",
+        ],
+        media: {
+          type: "video",
+          src: "/screens/pocket/web.mp4",
+          poster: "/screens/pocket/web.webp",
+          alt: "Pocket in a desktop browser: lunch and bus fare are logged from the keyboard, then the weekly summary opens.",
+          width: 1920,
+          height: 1200,
+        },
+        caption: "The same two entries on the web, typed without touching the mouse.",
+      },
+    ],
+  },
+  {
+    slug: "chop-time",
+    category: "tools",
+    title: "Chop Time",
+    year: "2026",
+    summary: "Tells you what's for breakfast, lunch and dinner today.",
+    role: "Design and code",
+    tools: ["HTML", "CSS", "JavaScript"],
+    cardImage: "/screens/chop-time/card.webp",
+    headline: "Knowing what to eat today",
+    intro:
+      "Chop Time is a web app that shows today's breakfast, lunch and dinner, taken from a weekly plan of Nigerian meals.",
+    hero: {
+      type: "phones",
+      background: "#c7391a",
+      clip: {
+        type: "video",
+        src: "/screens/chop-time/clip.mp4",
+        poster: "/screens/chop-time/clip.webp",
+        alt: "Chop Time on a Thursday: lunch is swapped twice, then Friday and Saturday's meals are opened.",
+        width: 780,
+        height: 1688,
+      },
+      stills: [
+        image(
+          "/screens/chop-time/dinner.webp",
+          "Chop Time in the evening: dinner is the red card, and a line under it says to cook a little bigger because it's tomorrow's lunch.",
+          780,
+          1688,
+        ),
+      ],
+    },
+    heroCaption: "Swapping Thursday's lunch, and the same day in the evening. The food pictures are AI-generated.",
+    sections: [
+      {
+        heading: "It opens on today",
+        body: [
+          "The plan covers a whole week, but when you're hungry you only want to know what's next. So you get one day at a time. The next meal is the red card, and the ones that have passed fade back.",
+          "If you don't fancy it, Swap gives you something else. The swap is gone tomorrow, so the plan stays as it was.",
+        ],
+      },
+      {
+        heading: "Tonight's dinner is tomorrow's lunch",
+        body: [
+          "The plan saves cooking by making dinner a little bigger and eating the rest the next day. That's easy to forget once the pot is on, so the reminder sits right under tonight's dinner.",
+          "If you swap dinner, though, tomorrow's lunch still says leftovers from the original plan. I haven't fixed that yet.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "bulk-rename",
+    category: "tools",
+    title: "Bulk Rename",
+    year: "2026",
+    summary: "A Figma plugin that names the layers you never named.",
+    role: "Design and code",
+    tools: ["TypeScript", "Figma Plugin API"],
+    cardImage: "/screens/bulk-rename/card.webp",
+    headline: "Cleaning up a file full of Frame 180",
+    intro:
+      "Bulk Rename is a Figma plugin. Select a screen, click once, and the layers you never named get a name based on what they are.",
+    hero: {
+      type: "phones",
+      background: "#cfe6f8",
+      clip: {
+        type: "video",
+        src: "/screens/bulk-rename/clip.mp4",
+        poster: "/screens/bulk-rename/clip.webp",
+        alt: "The Bulk Rename window: 17 layers need names, one click renames them, and a list shows each old name beside the new one.",
+        width: 960,
+        height: 1560,
+      },
+      stills: [
+        image(
+          "/screens/bulk-rename/renamed.webp",
+          "Bulk Rename after one click: 17 layers renamed, with Frame 624 now called Text and Vector now called Icon.",
+          960,
+          1560,
+        ),
+      ],
+    },
+    heroCaption: "The plugin window, with the layers from a WearHouse chat screen.",
+    sections: [
+      {
+        heading: "Find and replace wasn't enough",
+        body: [
+          "I first planned it around rules: select some layers, write a find and replace, check the preview, apply. That's fine when the names already follow a pattern. It can't do much with Frame 180 and Line 21.",
+          "So the default now looks at the layer itself. A thin line becomes Divider, and a box with one short label in the middle becomes a button named after that label. The rules are still there, under Custom.",
+        ],
+      },
+      {
+        heading: "It leaves your names alone",
+        body: [
+          "One click goes through everything inside the screen, so it needed limits. It only touches layers that still have a name Figma gave them, unless you tell it otherwise. Text, components and instances keep their names. There's no preview when you do it this way. You get a list of the changes afterwards, and one undo puts it all back.",
+        ],
       },
     ],
   },
@@ -812,6 +1024,11 @@ const allCategories: Category[] = [
     slug: "websites",
     title: "Websites",
     description: "Sites I've designed and built.",
+  },
+  {
+    slug: "tools",
+    title: "Tools",
+    description: "Small apps and plugins I've built.",
   },
 ];
 

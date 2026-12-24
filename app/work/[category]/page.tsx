@@ -36,7 +36,7 @@ export default async function CategoryPage({ params }: PageProps) {
     <>
       <Navbar />
       <main className="px-6 pt-32 pb-28 md:px-12 md:pt-40">
-        <div className="mx-auto w-full max-w-3xl">
+        <div className="mx-auto w-full max-w-5xl">
           <h1 className="font-[family-name:var(--font-serif)] text-3xl leading-tight font-bold tracking-tight text-[#f5f5f5] md:text-5xl">
             {category.title}
             <span className="text-[#6aafff]">.</span>
@@ -60,7 +60,7 @@ export default async function CategoryPage({ params }: PageProps) {
               ))}
             </nav>
           )}
-          <div className="mt-8 flex flex-col gap-20">
+          <div className={`mt-8 grid gap-x-6 gap-y-16 ${category.projects.length > 1 ? "md:grid-cols-2" : ""}`}>
             {category.projects.map((project, i) => (
               <ProjectCard key={project.slug} project={project} index={i} heading="h2" />
             ))}

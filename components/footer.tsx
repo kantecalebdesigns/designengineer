@@ -21,7 +21,7 @@ const links = [
 export function Footer() {
   return (
     <footer id="contact" className="border-t border-[#1a1a1a] px-6 md:px-12">
-      <div className="mx-auto max-w-3xl py-24 md:py-32">
+      <div className="mx-auto max-w-5xl py-24 md:py-32">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

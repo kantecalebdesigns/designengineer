@@ -98,7 +98,7 @@ export function Marquee() {
         <div className="px-6 md:px-12">
           <h2
             id="more-work"
-            className="mx-auto mb-10 w-full max-w-3xl text-xl font-semibold tracking-tight text-[#f5f5f5]"
+            className="mx-auto mb-10 w-full max-w-5xl text-xl font-semibold tracking-tight text-[#f5f5f5]"
           >
             More interface work
           </h2>

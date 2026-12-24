@@ -1,18 +1,14 @@
 "use client";
 
 import { motion, MotionConfig } from "framer-motion";
-import Link from "next/link";
 import { Navbar } from "@/components/navbar";
-import { ProjectCard } from "@/components/project-card";
 import { SectionWrapper } from "@/components/section-wrapper";
+import { WorkSection } from "@/components/work-section";
 import { Footer } from "@/components/footer";
 import { Marquee } from "@/components/marquee";
 import { NowPlaying } from "@/components/now-playing";
 import { categories } from "@/data/projects";
 import { site } from "@/data/site";
-
-/** Projects shown per category on the homepage. The rest are on its own page. */
-const PREVIEW = 2;
 
 const skills = [
   {
@@ -32,8 +28,8 @@ export default function Home() {
 
       <main id="top">
         {/* Hero */}
-        <section className="px-6 pt-32 pb-16 md:px-12 md:pt-40">
-          <div className="mx-auto w-full max-w-3xl">
+        <section className="px-6 pt-32 pb-16 md:px-12 md:pt-36">
+          <div className="mx-auto w-full max-w-5xl">
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -55,7 +51,7 @@ export default function Home() {
             >
               I design products and online stores, and bring them to life in
               code. Recent work includes a lamp shop with one light switch and a
-              coding app for kids aged 3 to 6.
+              thumbnail maker for YouTubers.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -84,68 +80,18 @@ export default function Home() {
         </section>
 
         {/* Projects */}
-        <SectionWrapper id="projects" className="scroll-mt-20 pb-16">
-          <div className="mx-auto w-full max-w-3xl">
-            <nav aria-label="Work by category">
-              <ul className="border-t border-[#1a1a1a]">
-                {categories.map((category) => (
-                  <li key={category.slug} className="border-b border-[#1a1a1a]">
-                    <Link
-                      href={`/work/${category.slug}`}
-                      className="group flex items-baseline justify-between py-5"
-                    >
-                      <span className="text-xl font-semibold tracking-tight text-[#f5f5f5] transition-colors group-hover:text-[#6aafff]">
-                        {category.title}
-                      </span>
-                      <span className="text-sm text-[#8a8a8a]">
-                        {category.projects.length}{" "}
-                        {category.projects.length === 1 ? "project" : "projects"}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </SectionWrapper>
-
-        {categories.map((category) => (
-          <section
-            key={category.slug}
-            id={category.slug}
-            aria-labelledby={`${category.slug}-title`}
-            className="px-6 pb-24 md:px-12"
-          >
-            <div className="mx-auto w-full max-w-3xl">
-              <h2
-                id={`${category.slug}-title`}
-                className="mb-8 text-xl font-semibold tracking-tight text-[#f5f5f5]"
-              >
-                {category.title}
-              </h2>
-              <div className="flex flex-col gap-20">
-                {category.projects.slice(0, PREVIEW).map((project, i) => (
-                  <ProjectCard key={project.slug} project={project} index={i} />
-                ))}
-              </div>
-              {category.projects.length > PREVIEW && (
-                <Link
-                  href={`/work/${category.slug}`}
-                  className="mt-12 inline-block rounded-lg border border-[#2a2a2a] px-6 py-3 text-sm font-medium text-[#ccc] transition-colors duration-200 hover:border-[#6aafff40] hover:text-[#6aafff]"
-                >
-                  See all {category.projects.length} {category.title.toLowerCase()}
-                </Link>
-              )}
-            </div>
-          </section>
-        ))}
+        <div id="projects" className="scroll-mt-20">
+          {categories.map((category, i) => (
+            <WorkSection key={category.slug} category={category} first={i === 0} />
+          ))}
+        </div>
 
         {/* More interface work */}
         <Marquee />
 
         {/* About */}
         <SectionWrapper id="about" className="scroll-mt-8 pt-16 pb-28">
-          <div className="mx-auto w-full max-w-3xl">
+          <div className="mx-auto w-full max-w-5xl">
             <h2 className="mb-8 text-xl font-semibold tracking-tight text-[#f5f5f5]">
               About
             </h2>

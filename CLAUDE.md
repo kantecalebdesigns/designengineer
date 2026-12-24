@@ -75,7 +75,7 @@ Single page with dynamic project pages.
 
 ### Sections (home)
 1. **Hero** — name and role (serif), one supporting line, "See my work" and "Get in touch". Short enough that the first project shows on load.
-2. **Work** — list of categories (e-commerce stores, products, websites) linking to `/work/[category]`, then up to two 16:10 cards from each. Set `category` on each project; a category stays hidden until it has one. Each has a summary, role, year and optional status.
+2. **Work** — one section per category (e-commerce stores, products, websites, tools), each title linking to `/work/[category]`. One project fills the row, two sit side by side, and the rest are listed as text rows under them. Set `category` on each project; a category stays hidden until it has one. Every card shows title, summary, then role and year.
 3. **More interface work** — scrolling strip. Pauses on hover and focus, still with reduced motion.
 4. **About** — serif statement, short paragraph, optional portrait, Design and Code skills.
 5. **Contact** — footer with email, profile links and resume from `data/site.ts`.
@@ -87,7 +87,7 @@ Single page with dynamic project pages.
 - Facts row: role, year, made with, status
 - Sections: a heading that makes a point on the left, plain text on the right, full-width media below with a caption
 - Media types: `image` (opens full screen), `video` (play and pause, waits under reduced motion), `row`, `phones` (a phone clip on a plain color, with optional stills), `switch` (fades between two aligned screenshots, used by Moth)
-- Footer links to the next project
+- Footer links to the next project, with its picture
 - Only publish facts that can be backed up. Open questions live in `../case-study-review/`, never on the site
 
 ## Code Standards

@@ -10,6 +10,8 @@ interface ProjectCardProps {
   index: number;
   /** h2 when the card sits directly under the page title */
   heading?: "h2" | "h3";
+  /** Skip the fade for cards that are on screen at load */
+  instant?: boolean;
 }
 
 const maskShapes = [
@@ -23,6 +25,7 @@ export function ProjectCard({
   project,
   index,
   heading: Heading = "h3",
+  instant,
 }: ProjectCardProps) {
   const mask = maskShapes[index % maskShapes.length];
   const cardRef = useRef<HTMLDivElement>(null);
@@ -52,7 +55,7 @@ export function ProjectCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      initial={instant ? false : { opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{
@@ -111,23 +114,15 @@ export function ProjectCard({
             <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#6aafff] transition-all duration-500 group-hover:w-full" />
           </div>
         </div>
-        <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-10">
-          <div>
-            <Heading className="text-xl font-semibold tracking-tight text-[#f5f5f5] transition-colors duration-300 group-hover:text-[#6aafff]">
-              {project.title}
-            </Heading>
-            <p className="mt-1.5 max-w-md text-balance text-base leading-relaxed text-[#a3a3a3]">
-              {project.summary}
-            </p>
-          </div>
-          <div className="text-sm leading-relaxed text-[#8a8a8a] md:mt-1 md:max-w-[220px] md:text-right">
-            {project.role && <p>{project.role}</p>}
-            <p>
-              {project.status ? `${project.status}, ` : ""}
-              {project.year}
-            </p>
-          </div>
-        </div>
+        <Heading className="mt-5 text-xl font-semibold tracking-tight text-[#f5f5f5] transition-colors duration-300 group-hover:text-[#6aafff]">
+          {project.title}
+        </Heading>
+        <p className="mt-1.5 max-w-md text-pretty text-base leading-relaxed text-[#a3a3a3]">
+          {project.summary}
+        </p>
+        <p className="mt-2.5 text-sm leading-relaxed text-[#8a8a8a]">
+          {[project.role, project.status, project.year].filter(Boolean).join(", ")}
+        </p>
       </Link>
     </motion.div>
   );

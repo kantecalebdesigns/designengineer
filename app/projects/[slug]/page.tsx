@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Figure } from "@/components/case-study/figure";
@@ -31,6 +32,9 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = projects[index];
   const category = categories.find((c) => c.slug === project.category);
   const next = projects[(index + 1) % projects.length];
+
+  const nextImage =
+    next.cardImage ?? (next.hero.type === "video" ? next.hero.poster : undefined);
 
   const liveLink = project.liveUrl && (
     <a
@@ -121,11 +125,24 @@ export default async function ProjectPage({ params }: PageProps) {
       <footer className="mt-28 border-t border-[#1a1a1a] px-6 md:mt-40 md:px-12">
         <Link
           href={`/projects/${next.slug}`}
-          className="group mx-auto block max-w-5xl py-14 md:py-20"
+          className="group mx-auto flex max-w-5xl flex-col gap-6 py-14 md:flex-row md:items-center md:gap-12 md:py-20"
         >
-          <span className="text-base text-[#8a8a8a]">Next: {next.title}</span>
-          <span className="mt-2 block max-w-3xl text-balance font-[family-name:var(--font-serif)] text-3xl leading-tight font-bold tracking-tight text-[#f5f5f5] transition-colors group-hover:text-[#6aafff] md:text-4xl">
-            {next.headline}
+          {nextImage && (
+            <span className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl bg-[#161616] md:w-80">
+              <Image
+                src={nextImage}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 320px, 100vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </span>
+          )}
+          <span className="block">
+            <span className="text-base text-[#8a8a8a]">Next: {next.title}</span>
+            <span className="mt-2 block text-balance font-[family-name:var(--font-serif)] text-3xl leading-tight font-bold tracking-tight text-[#f5f5f5] transition-colors group-hover:text-[#6aafff] md:text-4xl">
+              {next.headline}
+            </span>
           </span>
         </Link>
       </footer>
