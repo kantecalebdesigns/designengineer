@@ -73,7 +73,7 @@ const image = (
   src: string,
   alt: string,
   width: number,
-  height: number
+  height: number,
 ): ImageMedia => ({ type: "image", src, alt, width, height });
 
 export const projects: Project[] = [
@@ -82,7 +82,8 @@ export const projects: Project[] = [
     category: "stores",
     title: "Moth",
     year: "2026",
-    summary: "A lamp shop with one light switch. Turn it off and every lamp comes on.",
+    summary:
+      "A lamp shop with one light switch. Turn it off and every lamp comes on.",
     tools: ["Next.js", "React", "Plain CSS"],
     liveUrl: "https://moth-lamps.vercel.app",
     cardImage: "/screens/moth/home-on.webp",
@@ -96,13 +97,13 @@ export const projects: Project[] = [
         "/screens/moth/home-on.webp",
         "Moth home page in daylight: a red lamp, switched off, against a pale blue wall. The headline reads Turn off the big light.",
         2160,
-        1350
+        1350,
       ),
       off: image(
         "/screens/moth/home-off.webp",
         "The same page in the dark: the red lamp is lit and the wall glows. The headline reads There. Much better.",
         2160,
-        1350
+        1350,
       ),
       onSmall: image("/screens/moth/m-home-on.webp", "", 1170, 2532),
       offSmall: image("/screens/moth/m-home-off.webp", "", 1170, 2532),
@@ -144,7 +145,7 @@ export const projects: Project[] = [
           "/screens/moth/pdp-own.webp",
           "The Pom product page with the big light on. The page is white, but the lamp photo is dark and the lamp is lit.",
           2160,
-          1350
+          1350,
         ),
         caption: "Big light on, Pom lit by its own switch.",
       },
@@ -161,13 +162,13 @@ export const projects: Project[] = [
               "/screens/moth/kelvin-1800.webp",
               "The slider at 1800K on an orange background.",
               2160,
-              1244
+              1244,
             ),
             image(
               "/screens/moth/kelvin-6500.webp",
               "The slider at 6500K on a pale blue background.",
               2160,
-              1244
+              1244,
             ),
           ],
         },
@@ -187,19 +188,19 @@ export const projects: Project[] = [
               "/screens/moth/m-home-off.webp",
               "Moth home page on a phone with the big light off.",
               1170,
-              2532
+              2532,
             ),
             image(
               "/screens/moth/m-shop-off.webp",
               "Moth shop page on a phone with every lamp lit.",
               1170,
-              2532
+              2532,
             ),
             image(
               "/screens/moth/m-pdp-on.webp",
               "Moth product page on a phone with the big light on.",
               1170,
-              2532
+              2532,
             ),
           ],
         },
@@ -212,68 +213,65 @@ export const projects: Project[] = [
     category: "websites",
     title: "Skybridge Villa and Suites",
     year: "2026",
-    summary: "A hotel website that writes your WhatsApp booking for you.",
+    summary: "A hotel website that takes bookings through WhatsApp.",
     tools: ["HTML", "CSS", "JavaScript"],
     liveUrl: "https://skybridge-sable.vercel.app",
     cardImage: "/screens/skybridge/home.webp",
-    headline: "A hotel website that writes your WhatsApp booking",
+    headline: "A hotel website that takes bookings through WhatsApp",
     intro:
-      "Skybridge is a hotel in Ado-Ekiti, Nigeria. Guests choose their dates on the site, and it turns them into a reservation message that's ready to send.",
+      "Skybridge is a hotel in Ado-Ekiti, Nigeria. I designed and built its website. You pick a room and your dates, and it opens WhatsApp with your booking request already typed.",
     hero: image(
       "/screens/skybridge/home.webp",
       "Skybridge home page: an aerial view of the hotel behind the headline Luxury That Feels Like Home, with a booking bar for dates and guests.",
       2160,
-      1350
+      1350,
     ),
     sections: [
       {
-        heading: "The front desk is on WhatsApp",
+        heading: "Bookings happen on WhatsApp",
         body: [
-          "Skybridge confirms rates and availability over WhatsApp. A plain link to the chat would leave guests to work out what to say, and the hotel to ask for whatever they left out.",
-          "So the site does that part. It asks for the room, the dates, the number of guests and a name, then opens WhatsApp with the whole request written out. The guest reads it over and presses send.",
+          "Skybridge confirms rates and availability on WhatsApp. The easy option was a button that opens a chat, but then guests have to work out what to write, and the hotel has to ask for whatever they left out.",
+          "So the site asks for the room, dates, guests and a name, and turns them into one message. You can read it before you send it. There's no online payment or instant confirmation. The hotel still answers each request itself.",
         ],
         media: {
           type: "video",
           src: "/screens/skybridge/booking.mp4",
-          poster: "/screens/skybridge/rooms.webp",
+          poster: "/screens/skybridge/rooms-page.webp",
           alt: "Dates are chosen on the Skybridge home page, the rooms page opens with those dates, and the reservation form opens already filled in.",
           width: 1440,
           height: 900,
         },
-        caption: "From the home page to a filled-in request.",
+        caption: "Picking dates, choosing a room and getting to the filled-in form.",
       },
       {
-        heading: "Ask once, then remember",
+        heading: "Only asking for your dates once",
         body: [
-          "Dates and guests travel with you. Pick them on the home page and they're still there on the rooms page, and again when the form opens. The room is filled in too, because you already pressed its button.",
-          "By then there's one thing left to type: your name.",
+          "If you pick dates on the home page, they're still there on the rooms page and in the form. Pressing Reserve Now on a room fills in the room too, so all you have to type is your name.",
         ],
         media: image(
           "/screens/skybridge/reserve.webp",
           "The Reserve Your Stay form with the room, dates, rooms and guests already filled in and an empty field for the guest's name.",
           2160,
-          1350
+          1350,
         ),
-        caption: "The form as it opens. Only the name is missing.",
+        caption: "The form when it opens.",
       },
       {
-        heading: "A calendar that tells you what's next",
+        heading: "Two dates, one calendar",
         body: [
-          "Choosing two dates in one calendar can be confusing, so a line at the bottom says what to do next: pick your check-in date, now pick your check-out date. The finished message counts the nights too.",
-          "Days that have passed can't be picked. If you choose a check-out that comes before your check-in, the calendar simply starts again from that day.",
+          "Check-in and check-out share a calendar, so it's easy to lose track of which one you're picking. A line at the bottom tells you. Past days are switched off, and if you pick a day before your check-in, that becomes the new check-in.",
         ],
         media: image(
           "/screens/skybridge/cal.webp",
           "The booking calendar showing two months, with 11 January selected and the prompt Now pick your check-out date.",
           2160,
-          1350
+          1350,
         ),
       },
       {
-        heading: "One question on a phone",
+        heading: "A smaller booking bar on phones",
         body: [
-          "On a small screen the booking bar shrinks to a single line: “When are you coming?” Tap it and the dates, guests and calendar open underneath, one month at a time.",
-          "The first screen stays about the hotel, and booking is still one tap away.",
+          "On a computer, the booking bar shows dates, guests and a button in one row. On a phone, all of that would take over the first screen, before you've even seen the hotel. So it starts as one line, “When are you coming?”, and opens when you tap it.",
         ],
         media: {
           type: "row",
@@ -283,37 +281,142 @@ export const projects: Project[] = [
               "/screens/skybridge/m-home.webp",
               "Skybridge home page on a phone with a single bar that reads When are you coming?",
               780,
-              1688
+              1688,
             ),
             image(
               "/screens/skybridge/m-cal.webp",
               "The booking bar open on a phone, showing check-in, check-out and a one-month calendar.",
               780,
-              1688
+              1688,
             ),
             image(
               "/screens/skybridge/m-reserve.webp",
               "The Reserve Your Stay form filling a phone screen.",
               780,
-              1688
+              1688,
             ),
           ],
         },
         caption: "The bar closed, the bar open, and the request form.",
       },
       {
-        heading: "Rooms that are easy to compare",
+        heading: "Rooms in two cities",
         body: [
-          "Skybridge has rooms in Ado-Ekiti and a suite in Osogbo, so the first choice on the rooms page is the city. Every room then follows the same order: photos, what's inside and one button to reserve.",
-          "Deep navy and gold carry the hotel's name from page to page, with a classic serif for headings and plain type for the details.",
+          "Skybridge has rooms in Ado-Ekiti and a suite in Osogbo. I kept them on one page so you can see everything the hotel offers, with a filter for the city you're going to. Each room is labelled with its city, and so is the booking message.",
         ],
         media: image(
-          "/screens/skybridge/rooms.webp",
+          "/screens/skybridge/rooms-page.webp",
           "The Skybridge rooms page with the chosen dates in the booking bar, city filters and the Classic Room.",
           2160,
-          1350
+          1350,
         ),
         caption: "The rooms page, with the dates carried over.",
+      },
+    ],
+  },
+  {
+    slug: "thumbly",
+    category: "products",
+    title: "Thumbly",
+    year: "2026",
+    summary: "A thumbnail maker for YouTubers who play EA SPORTS FC 27.",
+    tools: ["React", "TypeScript", "Konva", "Supabase"],
+    liveUrl: "https://thumbly.world",
+    cardImage: "/screens/thumbly/editor.webp",
+    headline: "Making FC 27 thumbnails without opening Photoshop",
+    intro:
+      "I built Thumbly for people who make EA SPORTS FC 27 videos on YouTube. You pick the type of video, swap in your own card, face and headline, and download the thumbnail.",
+    hero: image(
+      "/screens/thumbly/editor.webp",
+      "The Thumbly editor with a player review layout: a gold Haaland card, the headline Is he broken, a red arrow and a space marked Add your face.",
+      2160,
+      1350,
+    ),
+    sections: [
+      {
+        heading: "Every video needs one",
+        body: [
+          "FC creators can post several times a week, and every video needs a thumbnail. Doing it by hand means searching for the player card, cutting out your face, finding a background, then putting it all together in Photoshop or Canva. Then the next video comes and you do it again.",
+          "General design tools can handle all of that, but they don't come with player cards, and they can't tell a pack opening from a player review. I wanted to make one that could.",
+        ],
+        media: {
+          type: "video",
+          src: "/screens/thumbly/make.mp4",
+          poster: "/screens/thumbly/editor.webp",
+          alt: "A player review layout is opened in Thumbly, the headline is changed to Best striker, the thumbnail is previewed at YouTube sizes and the export menu opens.",
+          width: 1440,
+          height: 900,
+        },
+        caption:
+          "Making a player review thumbnail, from picking the layout to downloading it.",
+      },
+      {
+        heading: "Starting from the type of video",
+        body: [
+          "Most design tools open on a blank canvas. But FC thumbnails follow patterns: a pack opening hides one card, and a player review is mostly the card and your face. So Thumbly asks what kind of video you made, then opens a layout with those pieces already in place.",
+          "I based the layouts on 54 real thumbnails from FC channels. If none of them fit, you can still start from a blank canvas.",
+        ],
+        media: image(
+          "/screens/thumbly/types.webp",
+          "Thumbly home screen asking What are you making, with 14 video types such as Player Review, Pack Opening and Versus, each shown as a finished thumbnail.",
+          2160,
+          1350,
+        ),
+      },
+      {
+        heading: "My first version was too loud",
+        body: [
+          "The first design had a football mascot, confetti, thick outlines and a different colour for every video type. The trouble is that FC thumbnails are loud already. Put one inside an app that's just as loud and they fight for your attention.",
+          "So I dropped the mascot and the confetti and cut the colour back to off-white, black and one green. The green goal is about as playful as it gets now. When you're editing, the thumbnail is the brightest thing on the screen.",
+        ],
+        media: {
+          type: "row",
+          items: [
+            image(
+              "/screens/thumbly/first-version.webp",
+              "First Thumbly design: a cream page with a cartoon football mascot, confetti, thick outlines and brightly coloured cards.",
+              1620,
+              1013,
+            ),
+            image(
+              "/screens/thumbly/second-version.webp",
+              "Second Thumbly design: an off-white page with black text, thin lines and one small drawing of a ball going into a green goal.",
+              1620,
+              1013,
+            ),
+          ],
+        },
+        caption: "The first version, and the one I went with.",
+      },
+      {
+        heading: "Checking it small",
+        body: [
+          "Most people will see your thumbnail much smaller than you made it. Preview puts it in a mock YouTube feed at three sizes: the home page, search, and the little one beside a video. If you can't read the headline in the smallest one, it needs to be shorter or bigger.",
+        ],
+        media: image(
+          "/screens/thumbly/preview.webp",
+          "Thumbly preview showing a Haaland versus Mbappé thumbnail at three sizes: home feed, search and up next, on a dark background.",
+          2160,
+          1620,
+        ),
+      },
+      {
+        heading: "Two checks before you download",
+        body: [
+          "YouTube doesn't accept thumbnails over 2 MB, and it puts the video length over the bottom right corner. Both are easy to forget, so Thumbly checks them when you export. If the file is too big it switches you to a smaller one, and if a layer might be behind the video length, it says so.",
+        ],
+        media: image(
+          "/screens/thumbly/checks.webp",
+          "The Thumbly export menu with PNG and JPG options, file sizes and two passed checks: under the 2 MB limit and nothing behind the timestamp.",
+          1760,
+          1100,
+        ),
+      },
+      {
+        heading: "What I still don't know",
+        body: [
+          "The 54 thumbnails show what FC creators do. They don't show what gets more clicks, because only the channel owner can see those numbers. So I can't say a Thumbly layout will get you more views. It gets you to a finished thumbnail quicker, with the pieces FC viewers are used to seeing.",
+        ],
       },
     ],
   },
@@ -322,7 +425,8 @@ export const projects: Project[] = [
     category: "products",
     title: "Codey",
     year: "2025",
-    summary: "A coding app for children aged 3 to 6 that teaches one idea at a time.",
+    summary:
+      "A coding app for children aged 3 to 6 that teaches one idea at a time.",
     role: "Product design, mobile app",
     tools: ["Figma", "Prototyping"],
     cardImage: "/screens/codey/codey%20mockup%20main%20page.png",
@@ -333,7 +437,7 @@ export const projects: Project[] = [
       "/screens/codey/Codey%201.webp",
       "Two Codey screens: a welcome screen with a waving robot, and a home screen with progress, a daily streak and the next lesson.",
       2048,
-      1869
+      1869,
     ),
     sections: [
       {
@@ -353,9 +457,10 @@ export const projects: Project[] = [
           "/screens/codey/Codey%20Design%20Portfolio.webp",
           "Two Codey screens: a loops lesson with coloured code blocks to drag, and a challenges screen with badges and a learning path.",
           2048,
-          1869
+          1869,
         ),
-        caption: "A lesson on loops, and the path of what's done and what's next.",
+        caption:
+          "A lesson on loops, and the path of what's done and what's next.",
       },
       {
         heading: "Finishing feels like winning",
@@ -367,7 +472,7 @@ export const projects: Project[] = [
           "/screens/codey/Codey%20Design%20Portfolio%20%281%29.webp",
           "Codey lesson complete screen with a trophy, a Loop Master badge, points gained and a Next Lesson button.",
           2048,
-          1931
+          1931,
         ),
         caption: "The end of a lesson: a trophy, a badge and one next step.",
       },
@@ -380,7 +485,7 @@ export const projects: Project[] = [
           "/screens/codey/Onboarding%20Codey.webp",
           "Codey splash screen in deep blue beside the welcome screen with the robot, a rocket and a Get Started button.",
           2048,
-          1869
+          1869,
         ),
         caption: "The first two screens a child sees.",
       },
@@ -436,19 +541,19 @@ export const projects: Project[] = [
               "/screens/Plug/plug-pick.webp",
               "Plug screen titled What are you recommending, with search and tabs for music, movie and TV.",
               524,
-              1030
+              1030,
             ),
             image(
               "/screens/Plug/plug-friends.webp",
               "Plug screen titled Who is this for, with two friends selected and a Continue button.",
               524,
-              1030
+              1030,
             ),
             image(
               "/screens/Plug/plug-note.webp",
               "Plug screen titled Add a Note, with a text field and three quick tags.",
               524,
-              1030
+              1030,
             ),
           ],
         },
@@ -468,91 +573,24 @@ export const projects: Project[] = [
               "/screens/Plug/plug-inbox.webp",
               "Plug inbox showing a film recommended by a friend, with their note and Ignore and Accept buttons.",
               524,
-              1030
+              1030,
             ),
             image(
               "/screens/Plug/plug-inbox-song.webp",
               "Plug inbox showing a song recommended by a friend, with Ignore and Accept buttons.",
               524,
-              1030
+              1030,
             ),
             image(
               "/screens/Plug/plug-activity.webp",
               "Plug activity screen listing sent songs and films, who they went to and when.",
               524,
-              1030
+              1030,
             ),
           ],
         },
-        caption: "A film and a song waiting in the inbox, and the record of what was sent.",
-      },
-    ],
-  },
-  {
-    slug: "servease",
-    category: "products",
-    title: "Servease",
-    year: "2025",
-    summary: "Book a trusted plumber, electrician or stylist in three steps.",
-    role: "Product design, mobile app and admin dashboard",
-    tools: ["Figma", "Prototyping"],
-    cardImage: "/screens/Servease/Home%20Design%20Portfolio.webp",
-    headline: "Booking a plumber the way you'd book a ride",
-    intro:
-      "Servease connects people with trusted local providers, from plumbers to stylists. You say what you need, get matched and confirm.",
-    hero: image(
-      "/screens/Servease/Home%20Design%20Portfolio.webp",
-      "Two Servease home screens with a map, service categories, an instructions field and an offer your price field.",
-      2048,
-      1937
-    ),
-    sections: [
-      {
-        heading: "Finding someone still runs on word of mouth",
-        body: [
-          "If you need an electrician, you ask around. It's slow and inconsistent, and it's out of step with how people get everything else done on their phones.",
-        ],
-      },
-      {
-        heading: "People want a match, not a directory",
-        body: [
-          "I studied how ride-hailing apps like InDrive connect people to someone nearby in real time, with very little effort. What people want from that moment is a match, not a directory to search.",
-          "That gave me the structure: request, match, confirm. It also set the bar for trust. You should be able to see what's happening before you commit time or money.",
-        ],
-      },
-      {
-        heading: "The request does the work",
-        body: [
-          "Services vary far more than rides do, so the form has to be flexible. You pick a category, describe the job in your own words and offer a price. It all sits on the home screen, so there's nothing to dig for.",
-          "On the other side, the request card puts the amount, date and location together, with a 30 second window to accept. Chat and call are right there if something needs clearing up.",
-        ],
-        media: image(
-          "/screens/Servease/Cat%20Design%20Portfolio.webp",
-          "Two Servease screens: a request card over a map with amount, date, location and Accept and Decline buttons, and a service categories screen.",
-          2048,
-          1937
-        ),
-        caption: "A request waiting for an answer, and the full list of categories.",
-      },
-      {
-        heading: "Trust needs a back office",
-        body: [
-          "A marketplace like this only works if someone is looking after it. I designed an admin dashboard for approving providers, managing categories and tracking requests.",
-          "Disputes get their own screen, because that's the moment people decide whether to use the app again.",
-        ],
-        media: image(
-          "/screens/Servease/Admin%20Dashboard%20-%20Design%20Portfolio.webp",
-          "Servease admin dashboard with user, dispute and revenue totals above a list of recent activity.",
-          2048,
-          1566
-        ),
-        caption: "The dashboard, shown with sample data.",
-      },
-      {
-        heading: "Where it got to",
-        body: [
-          "Stakeholders greenlit Servease for development after the first review. They pointed to how clear the flow was and how finished it looked.",
-        ],
+        caption:
+          "A film and a song waiting in the inbox, and the record of what was sent.",
       },
     ],
   },
@@ -573,7 +611,7 @@ export const projects: Project[] = [
       "/screens/Wallify/Wallify%20Home%20Page%20Design%20Portfolio.webp",
       "Wallify home page: six large wallpaper collections in a grid under a simple header.",
       1749,
-      1413
+      1413,
     ),
     sections: [
       {
@@ -593,7 +631,7 @@ export const projects: Project[] = [
           "/screens/Wallify/Wallpaper%20from%20Design%20Portfolio.webp",
           "Wallify wallpaper page: a large aerial photo of a boat beside its details and an orange Set as Wallpaper button.",
           1749,
-          1413
+          1413,
         ),
       },
       {
@@ -605,7 +643,7 @@ export const projects: Project[] = [
           "/screens/Wallify/Favourite%20Wallpaper%20from%20Design%20Portfolio.webp",
           "Wallify favourites page with nothing saved yet and a Browse Wallpapers button.",
           2048,
-          1655
+          1655,
         ),
       },
     ],
@@ -621,7 +659,8 @@ const allCategories: Category[] = [
   {
     slug: "products",
     title: "Products",
-    description: "Apps and product design, from the first idea to the prototype.",
+    description:
+      "Apps and product design, from the first idea to the prototype.",
   },
   {
     slug: "websites",
