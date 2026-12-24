@@ -64,7 +64,7 @@ Personal portfolio website for a **Design Engineer**. The site should feel like 
   footer.tsx          — Minimal footer with social links, blue hover accents
 /data
   projects.ts         — Project data array + TypeScript interface
-  site.ts             — Name, email, resume, portrait, social links (empty values are hidden)
+  site.ts             — Name, email, resume, social links, About topics (empty values are hidden)
 /public
   /projects           — Project images (add here)
 ```
@@ -77,7 +77,7 @@ Single page with dynamic project pages.
 1. **Hero** — name and role (serif), one supporting line, "See my work" and "Get in touch". Short enough that the first project shows on load.
 2. **Work** — one section per category (e-commerce stores, products, websites, tools), each title linking to `/work/[category]`. One project fills the row, two sit side by side, and the rest are listed as text rows under them. Set `category` on each project; a category stays hidden until it has one. Every card shows title, summary, then role and year.
 3. **More interface work** — scrolling strip. Pauses on hover and focus, still with reduced motion.
-4. **About** — serif statement, short paragraph, optional portrait, Design and Code skills.
+4. **About** — serif statement, short paragraph, then rows about life outside work (videos, streaming, tennis) from `topics` in `data/site.ts`. Rows with a clip switch one shared frame on hover or tap (4:5 on phones, full height of the text column on desktop). Design and Code skills below.
 5. **Contact** — footer with email, profile links and resume from `data/site.ts`.
 
 ### Project pages (case studies)

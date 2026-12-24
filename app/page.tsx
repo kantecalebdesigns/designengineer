@@ -5,10 +5,11 @@ import { Navbar } from "@/components/navbar";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { WorkSection } from "@/components/work-section";
 import { Footer } from "@/components/footer";
+import { AboutClips } from "@/components/about-clips";
 import { Marquee } from "@/components/marquee";
 import { NowPlaying } from "@/components/now-playing";
 import { categories } from "@/data/projects";
-import { site } from "@/data/site";
+import { site, topics } from "@/data/site";
 
 const skills = [
   {
@@ -95,33 +96,21 @@ export default function Home() {
             <h2 className="mb-8 text-xl font-semibold tracking-tight text-[#f5f5f5]">
               About
             </h2>
-            <div className="flex flex-col gap-10 md:flex-row md:gap-12">
-              <div className="flex-1">
-                <p className="max-w-xl text-balance font-[family-name:var(--font-serif)] text-2xl font-bold leading-snug tracking-tight text-[#f5f5f5] md:text-3xl">
-                  Designing it is half the fun. Bringing it to{" "}
-                  <span className="italic text-[#6aafff]">life</span> is the
-                  other half.
-                </p>
-                <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-[#a3a3a3]">
-                  I start with how people already get something done, then cut
-                  the steps until it feels obvious. I also designed and built
-                  this site, using Next.js, TypeScript and Framer Motion.
-                </p>
-                <div className="mt-6">
-                  <NowPlaying />
-                </div>
+            <AboutClips topics={topics}>
+              <p className="max-w-xl text-balance font-[family-name:var(--font-serif)] text-2xl font-bold leading-snug tracking-tight text-[#f5f5f5] md:text-3xl">
+                Designing it is half the fun. Bringing it to{" "}
+                <span className="italic text-[#6aafff]">life</span> is the other
+                half.
+              </p>
+              <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-[#a3a3a3]">
+                I start with how people already get something done, then cut the
+                steps until it feels obvious. I also designed and built this
+                site, using Next.js, TypeScript and Framer Motion.
+              </p>
+              <div className="mt-6">
+                <NowPlaying />
               </div>
-              {site.portrait && (
-                <div className="w-full overflow-hidden rounded-2xl bg-[#111] md:w-2/5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={site.portrait}
-                    alt={`Portrait of ${site.name}`}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              )}
-            </div>
+            </AboutClips>
             <dl className="mt-12 grid gap-8 border-t border-[#1a1a1a] pt-8 md:grid-cols-2 md:gap-12">
               {skills.map((group) => (
                 <div key={group.label}>
