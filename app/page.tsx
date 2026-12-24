@@ -49,9 +49,9 @@ export default function Home() {
               }}
               className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-[#a3a3a3] md:text-lg"
             >
-              I design products and online stores, and bring them to life in
-              code. Recent work includes a lamp shop with one light switch and a
-              thumbnail maker for YouTubers.
+              I design apps, websites and online stores, and I build most of them
+              too. Lately I&apos;ve made a lamp shop where you can turn off the big
+              light, and a tool that helps YouTubers make thumbnails.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
